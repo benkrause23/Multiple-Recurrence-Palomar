@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "note": "Palomar layout: all frozen declarations live in the single Challenge module. The theorem keeps its deliberate `sorry` in Challenge.lean permanently; it is proved in Solution.lean and checked by Comparator (comparator.json).",
+  "anchors": [
+    {
+      "id": "def_multilinearAverage_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "repository author (see ruling R1 in docs/RULINGS.md)",
+        "approved_at": "2026-12-14",
+        "approval_ref": "docs/RULINGS.md#R1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "range": "sources/Multilinear_Jumps_Standalone.tex:80-83"
+      },
+      "contract": {
+        "id": "MultilinearJumps.multilinearAverage",
+        "version": "1"
+      },
+      "path": "Challenge.lean",
+      "module": "Challenge",
+      "export": "MultilinearJumps.multilinearAverage",
+      "split_policy": {
+        "source_group": "Theorem 1.1 (label main)",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/RULINGS.md#R1"
+      },
+      "abi_sha256": "1728a5530c85a8ee43b9cc3c2dc0eae77ca5f369c9444c9ad445f102981ad305",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "c8b16d5d6862d76ddd6054fc0f66ffc3154235b84d98fb95f50a26c3620c2e49"
+    },
+    {
+      "id": "def_multilinearAverageIter_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "repository author (see ruling R1 in docs/RULINGS.md)",
+        "approved_at": "2026-12-14",
+        "approval_ref": "docs/RULINGS.md#R1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "range": "sources/Multilinear_Jumps_Standalone.tex:80-83,105"
+      },
+      "contract": {
+        "id": "MultilinearJumps.multilinearAverageIter",
+        "version": "1"
+      },
+      "path": "Challenge.lean",
+      "module": "Challenge",
+      "export": "MultilinearJumps.multilinearAverageIter",
+      "split_policy": {
+        "source_group": "Theorem 1.1 (label main)",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/RULINGS.md#R1"
+      },
+      "abi_sha256": "99684ef7ef5058a5e4beaa6cb21f360be52e32aaec3e77ba462a7e9a46bf2e79",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "c8b16d5d6862d76ddd6054fc0f66ffc3154235b84d98fb95f50a26c3620c2e49"
+    },
+    {
+      "id": "def_jumpCount_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "repository author (see ruling R1 in docs/RULINGS.md)",
+        "approved_at": "2026-12-14",
+        "approval_ref": "docs/RULINGS.md#R1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "range": "sources/Multilinear_Jumps_Standalone.tex:84-89"
+      },
+      "contract": {
+        "id": "MultilinearJumps.jumpCount",
+        "version": "1"
+      },
+      "path": "Challenge.lean",
+      "module": "Challenge",
+      "export": "MultilinearJumps.jumpCount",
+      "split_policy": {
+        "source_group": "Theorem 1.1 (label main)",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/RULINGS.md#R1"
+      },
+      "abi_sha256": "271e404ae56b8f1f51337441f76044f8e73a5fba5d740a4740cbe2bd9af2f798",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "c8b16d5d6862d76ddd6054fc0f66ffc3154235b84d98fb95f50a26c3620c2e49"
+    },
+    {
+      "id": "def_rVariation_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "repository author (see ruling R1 in docs/RULINGS.md)",
+        "approved_at": "2026-12-14",
+        "approval_ref": "docs/RULINGS.md#R1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "range": "sources/Multilinear_Jumps_Standalone.tex:89-95"
+      },
+      "contract": {
+        "id": "MultilinearJumps.rVariation",
+        "version": "1"
+      },
+      "path": "Challenge.lean",
+      "module": "Challenge",
+      "export": "MultilinearJumps.rVariation",
+      "split_policy": {
+        "source_group": "Theorem 1.1 (label main)",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/RULINGS.md#R1"
+      },
+      "abi_sha256": "e967e10eb896789cba8789b2ae327b4efa38858d05a4693f022b9f40d3336a74",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "c8b16d5d6862d76ddd6054fc0f66ffc3154235b84d98fb95f50a26c3620c2e49"
+    },
+    {
+      "id": "thm_main_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "repository author (see ruling R1 in docs/RULINGS.md)",
+        "approved_at": "2026-12-14",
+        "approval_ref": "docs/RULINGS.md#R1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "range": "sources/Multilinear_Jumps_Standalone.tex:80-106"
+      },
+      "contract": {
+        "id": "MultilinearJumps.multilinear_jump_inequality",
+        "version": "1"
+      },
+      "path": "Challenge.lean",
+      "module": "Challenge",
+      "export": "MultilinearJumps.multilinear_jump_inequality",
+      "split_policy": {
+        "source_group": "Theorem 1.1 (label main)",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/RULINGS.md#R1"
+      },
+      "abi_sha256": "001a0a59dde9392702764a9873d8f1e51807528d1e446b68a8c5280126c5fff6",
+      "definition_closure": [
+        "MultilinearJumps.multilinearAverage",
+        "MultilinearJumps.multilinearAverageIter",
+        "MultilinearJumps.jumpCount",
+        "MultilinearJumps.rVariation"
+      ],
+      "state": "DRAFT_SORRY",
+      "full_file_sha256": "c8b16d5d6862d76ddd6054fc0f66ffc3154235b84d98fb95f50a26c3620c2e49"
+    }
+  ]
+}

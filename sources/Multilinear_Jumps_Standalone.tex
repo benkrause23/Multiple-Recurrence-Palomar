@@ -1,0 +1,1319 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193850}
+\definecolor{teal}{HTML}{106360}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{ink}\running}
+\fancyhead[R]{\footnotesize\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\quad #1}{}}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\setlength{\parskip}{1pt plus .5pt}
+\renewcommand{\arraystretch}{1.04}
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.5ex \@plus -0.6ex \@minus -.2ex}{1.25ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.2ex \@plus -.6ex \@minus -.2ex}{.9ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\opening}[2]{\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{teal} #1\par}\vspace{6pt}
+{\LARGE\bfseries\color{ink}\msname\par}\vspace{6pt}
+{\small 13 December 2026\par}
+\end{center}
+\begin{quotation}\small\noindent\textsc{Abstract.}\enspace #2\end{quotation}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{property}{Property}
+\renewcommand{\theproperty}{N\arabic{property}}
+\numberwithin{equation}{section}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\NilC}{\mathcal C}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\av}[1]{\mathbb E_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Nils}{\mathcal N}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\msname}{Multiple Recurrence and Almost Sure Convergence}
+\newcommand{\running}{Multiple Recurrence}
+\hypersetup{pdftitle={\msname},pdfsubject={Harmonic analysis and ergodic theory}}
+\begin{document}
+
+
+\opening{Research manuscript for review}{We establish pointwise convergence of multiple ergodic averages in analogy with the norm convergence results of Host-Kra and Ziegler.}
+
+\section{Statement and plan}\label{start}
+Fix an integer \(m\ge2\) and distinct nonzero integers \(b_1,\ldots,b_m\), called the slopes. Write \(b=(b_1,\ldots,b_m)\), \(b_*=\max_i|b_i|\), \(\N=\{1,2,\ldots\}\), and \([N]=\{1,\ldots,N\}\). A function is \emph{one-bounded} if its modulus is at most one. Let \((X,\mathcal F,\mu)\) be a probability space, \(T\) an invertible measure-preserving transformation, and \(f_1,\ldots,f_m:X\to\C\) measurable one-bounded functions. We study
+\[
+ Z_N(y)=\frac1N\sum_{n=1}^N\prod_{i=1}^m f_i(T^{b_i n}y).
+\]
+For a sequence \(z=(z_N)_{N\ge1}\), define its \emph{jump count} \(J_\lambda(z)\) at height \(\lambda>0\) to be the supremum of the integers \(k\ge0\) admitting pairs of positive integers
+\[
+ u_1<v_1\le u_2<v_2\le\cdots\le u_k<v_k,\qquad
+ |z_{v_j}-z_{u_j}|>\lambda\quad (1\le j\le k).
+\]
+Consecutive pairs may share an endpoint. For \(r\ge1\) the \(r\)-variation is
+\[
+ V^r(z)=\sup_{N_0<\cdots<N_l}
+       \left(\sum_{j=1}^l|z_{N_j}-z_{N_{j-1}}|^r\right)^{1/r},
+\]
+where the supremum runs over all finite increasing sequences of positive integers.
+
+\begin{thm}\label{main}
+There exist \(C<\infty\) and \(0<c\le1\), depending only on \(b\), such that
+\begin{equation}\label{jump}
+ \mu\{y:J_\lambda((Z_N(y))_{N\ge1})\ge k\}
+       \le C\lambda^{-1}k^{-c}
+       \qquad(0<\lambda\le2,\ k\in\N).
+\end{equation}
+Consequently \(Z_N\) converges almost everywhere and
+\(\|V^r((Z_N)_{N\ge1})\|_{L^2(\mu)}\le C_{b,r}\) for \(r>2/c\).
+If all slopes are positive, invertibility can be omitted.
+\end{thm}
+
+The difficulty is that the pairs witnessing jumps can vary from point to point. At a single point, the means of a one-bounded sequence can change by a fixed amount on arbitrarily many dyadic scales. For instance, successive blocks of alternating sign, with endpoints \(1,16,16^2,\ldots\), have this behavior at those endpoints. The proof exploits the fact that the different points all use the same \(m\) functions.
+
+\head{Plan of the proof}
+Section~\ref{finite} formulates the finite assertion, Proposition~\ref{move}, and deduces Theorem~\ref{main}. Section~\ref{tests} states all the nilsequence properties used below. We use them solely in the forms given there. Sections~\ref{estimates} and~\ref{moving} reduce Proposition~\ref{move} to two estimates and explain why their constants have to be uniform. The first estimate approximates one input at a time by testing a signed adjoint. Its proof occupies Sections~\ref{ad:section} and~\ref{apos}, with the degree-one argument in Appendix~\ref{base}. The second controls the cost of changing lengths for sums of tests. Its proof in Sections~\ref{prop:section} and~\ref{bapp} uses the distribution of labels in arithmetic progressions. Section~\ref{uniform} records two further consequences. Only the last one, Corollary~\ref{acprop}, uses the interval inverse theorem of Property~\ref{n:inv} directly.
+
+\head{Conventions}
+All sums with respect to a measure below use finite measures. A subprobability is a nonnegative measure of mass at most one. We write \(\one_E\) for the function equal to one on \(E\) and zero elsewhere, \(|E|\) for cardinality, and \(\E_{x\in E}F(x)=|E|^{-1}\sum_{x\in E}F(x)\) for \(E\ne\varnothing\). An omitted range denotes the ambient finite group or set. Averages in several variables use independent uniform samples unless another law is specified. We abbreviate \(\E_{n\in[N]}\) to \(\E_{n\le N}\). Write \(\|F\|_{s,E}=(\E_E|F|^s)^{1/s}\) for \(1\le s<\infty\), using the maximum for \(s=\infty\). For a measure \(\nu\), \(\|F\|_{s,\nu}=(\int |F|^s\dd\nu)^{1/s}\), with no further normalization. Counting norms are denoted by \(\ell^s\). For \(s>1\) put \(s'=s/(s-1)\).
+
+All intervals of sites, indices and lengths consist of consecutive integers. We use \(\lfloor t\rfloor\) and \(\lceil t\rceil\) for rounding down and up. A dyadic root is an interval of cardinality a power of two. Its dyadic intervals are obtained by repeated bisection, including the root itself. An ancestor contains the given interval, with equality allowed, and a strict ancestor properly contains it. The two halves of an interval are its children. A path is a chain of successive children from a larger interval down to a smaller one. We write \(\log\) for the natural logarithm and \(\log_2\) for the logarithm to base two. Constants \(C,c>0\) may change and may depend on the slopes and the fixed comparability constant \(C_0\) below. The notation \(A\lesssim B\) or \(A=O(B)\) means \(|A|\le CB\) for \(B\ge0\), and \(A\asymp B\) means two-sided comparability. Subscripts allow additional dependence. A polynomial bound in \(u\ge0\) means a bound by \((2+u)^C\). The exponent is independent of all interval lengths and of the functions being averaged.
+
+\section{The finite assertion and the jump count}\label{finite}
+For functions \(v=(v_1,\ldots,v_m)\) on the integers put
+\[
+ A_N(v,x)=\E_{n\le N}\prod_{i=1}^m v_i(x+b_i n).
+\]
+We call \(i\) the input slot and \(x+b_i n\) the point sampled in that slot. The same notation applies to functions on an interval if all sampled points lie there.
+
+\begin{defn}[Admissible lengths and their intervals]\label{hosts}
+Fix \(C_0\ge8b_*\). A positive integer \(N\) is \emph{admissible} in \(I\) at \(x\) if
+\[
+ x,x+b_iN\in I\quad(i\in[m]),\qquad |I|\le C_0N.
+\]
+Thus every sampled point belongs to \(I\), and \(|I|/C_0\le N\le |I|\).
+An \emph{entry} \(a\) in a dyadic root \(P\) consists of a center \(x_a\in P\), a dyadic interval \(I_a\subseteq P\) called its host, an admissible length \(N_a\) there, and a weight \(w_a>0\). We use finite lists, allowing repetitions, with
+\begin{equation}\label{site}
+ \sum_{a:x_a=x}w_a\le1\qquad (x\in P).
+\end{equation}
+A host is occupied if at least one entry has that host.
+\end{defn}
+
+For an interval \(J\) and a point \(x\in J\) admitting some positive length with all sampled points in \(J\), write
+\[
+ n(J,x)=\max\{n\in\N:x+b_i n\in J\ \text{for all }i\}.
+\]
+If any length is admissible in \(J\) at \(x\), this maximum is admissible. We use two operations on entries, always for the same input functions \(v_i\). Deleting \(a\) costs \(w_a\). Moving it to an ancestor \(J\) at which \(n(J,x_a)\) is admissible replaces its length by this maximum and costs
+\[
+ w_a|A_{N_a}(v,x_a)-A_{n(J,x_a)}(v,x_a)|.
+\]
+The center and weight stay fixed. Successive costs are added, so the triangle inequality controls the total change at any surviving entry.
+
+\begin{prop}[Reduction of the total length of the hosts]\label{move}
+Let \(H=|P|\) and let the \(v_i\) be real and one-bounded on \(P\). At each center suppose that the hosts are nondecreasing by inclusion in the order of the entries. For \(0<\eta<1/2\) one can delete and move entries at total cost at most \(\eta H\), preserving that order of hosts, until
+\begin{equation}\label{pack}
+ \sum_{I\ {\rm occupied}} |I|\le (2+\eta^{-1})^C H.
+\end{equation}
+Each distinct final host is counted once. Every surviving entry either retains its initial host and length or has the maximal length of its final host.
+\end{prop}
+
+The proposition makes no assertion about the ordering of the new numerical lengths. When two endpoints finish in the same host, the last sentence will replace any need for such an ordering.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Proposition~\ref{move}]
+We begin with real functions. Fix \(R,k\in\N\), and let \(D\) be the set on which \(k\) jumps of height \(\lambda\) occur with lengths at most \(R\). On \(D\), choose the first witnessing list in a fixed order of the finitely many possibilities. This is a measurable choice. Let \(p_j(z)\) denote its \(j\)-th pair at \(z\in D\).
+
+Take \(C_0=32b_*\) and \(P=[H]\) with \(H\) a power of two, \(H\ge16b_*R\). For fixed \(y\in X\), set \(v_i(x)=f_i(T^x y)\), \(x\in P\). At each \(x\) for which \(T^x y\in D\), assign to an endpoint \(N\) the dyadic interval through \(x\) of least size at least \(16b_*N\). Retain a pair only if both endpoints are admissible in their assigned intervals. Give each retained endpoint weight \(1/(2k)\), counting a repeated endpoint twice. Condition \eqref{site} and the host ordering hold. Each retained average agrees with \(Z_N(T^x y)\).
+
+For a fixed pair \(p\), let \(c(x,p)\) be its indicator of retention at \(x\). For a single length \(N\), at most \(2b_*N\) sites in each assigned interval are too close to a boundary. The size condition is automatic by the choice of interval. Thus at most \(1/8\) of the sites fail for each endpoint. Writing \(M(y)\) for the number of retained pairs over all \(x\), invariance gives
+\begin{equation}\label{retain}
+ \int M(y)\dd\mu(y)
+   =\int_D\sum_{j=1}^k\sum_{x\in P} c(x,p_j(z))\dd\mu(z)
+   \ge\tfrac34 kH\mu(D).
+\end{equation}
+Here the change of variables \(z=T^x y\) is made separately for each \(x\), so the pair in the inner sum is fixed when counting sites.
+
+Apply Proposition~\ref{move} for this \(y\). A pair losing an endpoint, or changing either average by at least \(\lambda/4\), costs at least \(\lambda/(8k)\). At most \(8k\eta H/\lambda\) pairs are lost in this way. The others still differ by more than \(\lambda/2\). Fix a center \(x\).
+
+If the two final hosts of a surviving pair differ, the pair crosses a boundary between successive distinct hosts in the ordered list at \(x\). Distinct such pairs cross disjoint sets of boundaries. If the two final hosts agree, say at \(I\), at least one endpoint has retained its initial host and length, since two moved endpoints would both have length \(n(I,x)\).
+
+We bound the number of possible unchanged endpoints in \(I\). Their original lengths belong to \([|I|/C_0,|I|]\). At most two pairs have just one endpoint in this range. Every pair entirely in the range uses logarithmic length greater than \(\lambda/2\), since cancellation of the common prefix of the two original averages gives
+\[
+ \lambda<|Z_v(T^x y)-Z_u(T^x y)|
+ \le 2(1-u/v)\le 2\log(v/u) \qquad (u<v).
+\]
+The intervals \([u,v]\) have disjoint interiors, so their logarithmic lengths within the range sum to at most \(\log C_0\). There are at most \(2+4\lambda^{-1}\log C_0\) such endpoints. Summing over \(x\), each occupied \(I\) occurs at no more than \(|I|\) sites. The number of boundaries is also bounded by the number of these host and site incidences. Using \eqref{pack} we have proved the pointwise inequality
+\[
+ M(y)\le 8k\eta H/\lambda+C\lambda^{-1}(2+\eta^{-1})^C H.
+\]
+No measurable choice of moves is needed. Combining with \eqref{retain}, taking \(\eta=k^{-1/(C+1)}/4\) for the exponent in \eqref{pack}, and letting \(R\) increase proves \eqref{jump} for real inputs. For complex inputs expand the product into \(2^m\) real products with unit coefficients. Some product accounts for at least \(\lceil k/2^m\rceil\) of the jumps at height \(\lambda/2^m\). The union bound suffices.
+
+Almost surely all positive rational heights have finite jump counts. Failure of the Cauchy criterion would permit infinitely many disjoint pairs at one such height. This proves convergence. Write \(Z=(Z_N)_{N\ge1}\). For variation, sorting the increments of any chain by size yields
+\[
+ V^r(Z)^r\le2^r\sum_{j\ge0}2^{-jr}J_{2^{-j}}(Z).
+\]
+For \(q=2/r<c\), summation of \eqref{jump} against \(k^q-(k-1)^q\) gives
+\(\int J_{2^{-j}}(Z)^q\dd\mu\lesssim_{b,r}2^j\), since \(q-1-c<-1\). Subadditivity of the \(q\)-th power now bounds \(\int V^r(Z)^2\dd\mu\) by a constant times \(\sum_{j\ge0}2^{-j}\). Only nonnegative iterates occur when all slopes are positive.
+\end{proof}
+
+
+\section{Four properties of nilsequence tests}\label{tests}
+We describe the tests entirely by the properties needed in the proof. For each integer \(s\ge0\) and real \(p\ge2\), let
+\[
+ \Nils_s(p)\subseteq\{F:\Z\to[0,1]\},\qquad
+ \NilC_s(p)\subseteq\{F:\Z\to\C: |F|\le1\}
+\]
+be families of functions. A \emph{positive test} means a member of the first family, and a \emph{complex test} a member of the second. The indices \(s,p\) are upper bounds for the degree and logarithmic complexity. These words refer only to membership in the indicated families. The argument below works for any families satisfying Properties~\ref{n:basic}--\ref{n:sep}. The indices let us track which tests may be multiplied, and how many times the degree can fall in an induction. For polynomial nilsequences we take the classes of \cite[Definition A.1]{AP}, with the stated bounds on the defining functions. The supplement \cite{NS} records the precise conventions and verifies the two properties requiring more than the usual inverse theorem and closure rules.
+
+When a test is used on the cyclic group \(\Z/N\Z\), its value at a residue is its value at the representative in \(\{0,\ldots,N-1\}\). Sums such as \(y+h\) in that group are reduced before evaluating the test. Write \(\T=\R/\Z\), with distance to zero given by distance to the nearest integer. On \(\T^D\) take the maximum of the coordinate distances. The Lipschitz constant \(\Lip F\) is the least \(L\) for which \(|F(u)-F(v)|\le L\operatorname{dist}(u,v)\) for every pair of points.
+
+\begin{property}[Closure and elementary tests]\label{n:basic}
+The families increase in both parameters, \(\Nils_s(p)\subseteq\NilC_s(p)\), and at degree zero consist of the constants with the indicated ranges. Integer translates, products of a fixed number of tests, and complex conjugates belong to the corresponding family at the maximum degree with complexity at most \((2+p)^C\), where \(p\) bounds the initial complexities. For \(\alpha,\beta\in\T^D\) and Lipschitz \(F:\T^D\to[0,1]\),
+\[
+ n\longmapsto F(n\alpha+\beta)
+ \quad\text{belongs to }\Nils_1\big((2+D+\log(2+\Lip F))^C\big).
+\]
+The same holds for complex \(F\) of modulus at most one with \(\NilC_1\).
+\end{property}
+These rules follow from the product and torus cases of \cite[Definition A.1 and Lemma A.2]{AP}. They allow us to localize tests to congruence classes and to use continuous approximations to interval indicators.
+
+\begin{defn}[Uniformity on an interval]\label{unorm}
+For \(l\ge2\), the Gowers norm of \(a\) on a finite cyclic group \(G\) is
+\[
+ \|a\|_{U^l(G)}^{2^l}
+ =\E_{x,h_1,\ldots,h_l\in G}
+     \prod_{\omega\in\{0,1\}^l}\mathfrak C^{|\omega|}a(x+\omega\cdot h),
+\]
+where \(\mathfrak C\) denotes conjugation, \(|\omega|=\sum_i\omega_i\), and \(\omega\cdot h=\sum_i\omega_i h_i\). On an integer interval \(Q\), replace the expectation by the uniform mean over all integer tuples \((x,h_1,\dots,h_l)\) for which every vertex \(x+\omega\cdot h\) lies in \(Q\). This defines \(\|a\|_{U^l(Q)}\).
+\end{defn}
+
+\begin{property}[Interval inverse theorem]\label{n:inv}
+Given \(l\ge2\) and \(0<\kappa<1\), there exist \(p=p(l,\kappa)\) and \(\beta=\beta(l,\kappa)>0\) such that for every interval \(Q\) and one-bounded \(a:Q\to\C\),
+\[
+ \|a\|_{U^l(Q)}>\kappa
+ \quad\Longrightarrow\quad
+ \sup_{\psi\in\NilC_{l-1}(p)}
+       |\E_{y\in Q}a(y)\psi(y)|\ge\beta .
+\]
+\end{property}
+This is \cite[Theorem 1.2]{LSS} in the conventions of \cite[Theorem A.7]{AP}, normalizing the defining function and using conjugation. For \(l=2\) it is the Fourier identity recalled in Section~\ref{uniform}. We use this property only for the final signed decomposition.
+
+\subsection{A common choice of tests for many shifts}
+A different test may witness the large correlation at each shift. The next property allows us to choose the two outer lists just once. We can then sum the sizes of exceptional sets over pairs of list indices, even when the shifts themselves are extremely numerous.
+
+\begin{property}[Recovery at two sites]\label{n:rec}
+For an integer \(d\ge2\) and \(v\ge2\), put \(R=(2+v)^{C_d}\) for a sufficiently large constant \(C_d\). Let \(G=\Z/N\Z\) for an odd prime \(N\ge e^R\), and suppose \(A,J:G\to\R\), \(|A|\le e^v\), \(0\le J\le e^v\). On a set of shifts of density at least \(e^{-v}\) suppose we are given tests \(T_h\in\Nils_{d-1}(v)\) such that
+\[
+ \E_y A(y)J(y+h)T_h(y)>e^{-v}.
+\]
+There is a subset of those shifts of density at least \(e^{-R}\) in \(G\), and there are two lists \(A_i,B_j\) in \(\Nils_d(R)\), each of length at most \(e^R\), fixed on that subset. Each list is a partition of unity, meaning that its terms are nonnegative and sum to one at every point. For every shift in the subset there exist \(C_{ij,h}\in\Nils_{d-2}(R)\) such that
+\begin{equation}\label{recover}
+ \begin{split}
+ S_h(y)&=\sum_{i,j}A_i(y)B_j(y+h)C_{ij,h}(y),\\
+ |\E_y A(y)J(y+h)(S_h-T_h)(y)|&\le e^{-v}.
+ \end{split}
+\end{equation}
+\end{property}
+This is the reconstruction in the proof of \cite[Proposition C.12, equations (C.20)--(C.25) and the final partitions]{AP}. For the precise error and quantifiers see \cite[Theorem A]{NS}. Only the lower-degree test \(C_{ij,h}\) varies with \(h\). Also \(0\le S_h\le1\), which lets us truncate a weight once for the whole expression.
+
+\subsection{The scale property}
+We specify the indexing needed to compare different products. Fix an integer \(m\ge2\). Let \(\Omega_i\) be a finite set for each \(i\in[m]\). A \emph{label} is a pair \((i,u)\) with \(u\in\Omega_i\), selecting one test \(\psi_{i,u}\). For a nonempty \(V\subseteq[m]\), a tuple \(\tau=(u_i)_{i\in V}\) selects one label in each of its slots. Let \(\mathcal S\) be a fixed finite collection of integer slope vectors \(c=(c_1,\ldots,c_m)\), allowing zeros and coincidences. Define
+\[
+ P_{\tau,N}^{c}(\psi;y)=\E_{n\le N}\prod_{i\in V}\psi_{i,u_i}(y+c_i n).
+\]
+For a positive integer \(H\) the \(k\)-th scale consists of the lengths
+\(\mathcal O_k=[2^k,2^{k+1}]\cap[H]\), \(k\in\Z_{\ge0}\). Neighboring scales share an endpoint when both are nonempty.
+
+\begin{property}[Separation for products with common labels]\label{n:sep}
+Fix \(s,m,\mathcal S\) and take \(\psi_{i,u}\in\Nils_s(p)\), \(p\ge2\). Let \(P^+\) be an interval of size at least \(H\). A \emph{record} \(e=(\tau,k)\) is made when some \(c\in\mathcal S\) and \(U,W\in\mathcal O_k\) satisfy
+\begin{equation}\label{fixedscale}
+ \E_{y\in P^+}|P_{\tau,U}^c(\psi;y)-P_{\tau,W}^c(\psi;y)|^2\ge e^{-p}.
+\end{equation}
+For some integer \(1\le d\le (2+p)^C\), attach a copy \(E_{i,u}=\R^d\) to each label. There are linear subspaces
+\[
+ L_e\subseteq\bigoplus_{i\in V}E_{i,u_i}
+       \ \subseteq\ \bigoplus_{i=1}^m\bigoplus_{u\in\Omega_i}E_{i,u},
+\]
+where a direct sum consists of vectors with one component per label, and the first sum occupies just the specified coordinates. Write \(k_e=k\). The sum of subspaces below means the linear span of their union. For every integer \(M\ge0\) and records \(e,e_1,\ldots,e_M\),
+\begin{equation}\label{separate}
+ \left.
+ \begin{aligned}
+ k_e&\ge (2+p+M)^C,\\
+ k_{e_j}&\ge k_e+(2+p+M)^C\quad(1\le j\le M)
+ \end{aligned}\right\}
+ \quad\Longrightarrow\quad
+ L_e\not\subseteq\sum_{j=1}^M L_{e_j}.
+\end{equation}
+The empty sum is \(\{0\}\), so the case \(M=0\) forces \(L_e\ne\{0\}\) for every record of sufficiently large index. The exponent depends only on \(s,m,\mathcal S\). In particular the coordinates of a label are fixed across all the products containing it.
+\end{property}
+
+See \cite[Theorem B]{NS} for the deduction from the rectangular factorization in \cite[Lemma B.1]{AP}. For a single tuple, \eqref{separate} limits the number of well-separated changes by the dimension of its coordinate space. With many tuples the ambient dimension can be exponentially large. Section~\ref{prop:section} explains how the common coordinates enter a counting argument whose bound depends only on the logarithm of the number of labels.
+
+
+\section{Two estimates for selected lengths}\label{estimates}
+We state the two analytic propositions used to prove Proposition~\ref{move}. The first is local to one interval. The second treats a family of intervals at many scales. From now on write \(\Nils(p)=\Nils_{m-1}(p)\).
+
+\subsection{Approximating the adjoint in one slot}
+Let \(I\) be an interval, \(E\subseteq I\) nonempty, and \(N_x\) an admissible length in \(I\) at every \(x\in E\). Fix \(i\in[m]\), a real one-bounded function \(\chi\) on \(E\) and real one-bounded \(u_j\) on \(I\) for \(j\ne i\). For \(a:I\to\R\), write \(u[i:a]\) for the list with \(a\) inserted into slot \(i\). The \emph{signed adjoint} \(D\) on \(I\) is characterized by
+\begin{equation}\label{dualdef}
+ \E_{y\in I}a(y)D(y)=\E_{x\in E}\chi(x)A_{N_x}(u[i:a],x)
+ \quad\text{for every }a .
+\end{equation}
+Testing point masses gives
+\[
+ D(y)=\frac{|I|}{|E|}\sum_{x\in E}\frac{\chi(x)}{N_x}
+       \sum_{n=1}^{N_x}\one_{\{y=x+b_i n\}}\prod_{j\ne i}u_j(x+b_j n).
+\]
+At most one \(n\) contributes for each \(x,y\), and \(|I|/N_x\le C_0\). Hence \(|D|\le C_0\), independently of \(|E|/|I|\).
+
+\begin{prop}[Approximation with an absolute majorant]\label{adj}
+Fix \(1<w<2\) with \(w'>2(2^{m-1}+2)\), once for each \(m\). Let \(p\ge 2+\log(|I|/|E|)\), \(r\ge2\) and \(0<\rho<1\). There is an exponent \(C\) such that, for \(q=(2+p+r+\rho^{-1})^C\) and \(|I|\ge e^q\), one can find real \(c_\nu\) and \(\psi_\nu\in\Nils(q)\) with at most \(e^q\) terms and \(\sum_\nu|c_\nu|\le e^q\) satisfying
+\begin{equation}\label{ad}
+ D'=\sum_\nu c_\nu\psi_\nu,\qquad
+ \|D-D'\|_{w,I}\le\rho,\qquad
+ \Big\|\sum_\nu|c_\nu|\psi_\nu\Big\|_{r,I}\le (2+\rho^{-1})^C .
+\end{equation}
+\end{prop}
+
+The function \(\sum_\nu |c_\nu|\psi_\nu\) is a nonnegative pointwise majorant of \(|D^\prime|\). The last estimate controls it independently of both the density and \(r\). This is the estimate that will permit changes of length for products. Section~\ref{apos} proves the proposition.
+
+\begin{example}[Why normalization by the length matters]\label{odd}
+For slopes \(1,2\), take \(I=[H]\), \(N=H/8\), \(a=\theta H\), \(0<\theta\le1/32\), with \(N,a\) integral, and \(E=H/2+[a]\). Use the first slot and set the other function and \(\chi\) equal to one. Then \(|D|\le8\). Replace the mean by the singular sum with weights \(1/n\) over \(1\le|n|\le N\). Its adjoint with the same normalization of the pairing in \eqref{dualdef} obeys, on the translate \(E+2a\),
+\[
+ D_{\rm odd}(y)=\frac H a\sum_{x\in E}\frac1{y-x}\ge\frac1{3\theta},
+\]
+since \(0<y-x\le3a\le N\). Thus \(\|D_{\rm odd}\|_{w,I}\ge\theta^{1/w-1}/3\). An analogue of \eqref{ad} would bound this norm by \(\rho+(2+\rho^{-1})^C\). Fixing \(\rho\), taking dyadic \(\theta\) sufficiently small and then \(H\) sufficiently large gives a contradiction.
+\end{example}
+
+\subsection{Changing lengths for sums of tests}
+Take entries in a dyadic root \(A\) satisfying \eqref{site}. For dyadic \(I\subseteq A\) put
+\[
+ \alpha_I=\frac1{|I|}\sum_{a:I_a=I}w_a,\qquad
+ t_I=\sum_{I\subsetneq J\subseteq A}\alpha_J .
+\]
+Thus \(\alpha_I\) is the density of entries assigned to \(I\) and \(t_I\) is the sum of densities of its strict ancestors. The following two inequalities follow by counting weights and then reversing the order of summation.
+\begin{equation}\label{pathmass}
+ \sum_{I\subseteq J}\alpha_I |I|\le |J|,\qquad
+ \sum_I t_I\alpha_I |I|
+  =\sum_J\alpha_J\sum_{I\subsetneq J}\alpha_I|I|\le |A|.
+\end{equation}
+Throughout, a sum over subintervals of a dyadic root uses its dyadic grid. For a positive integer \(M\), the \emph{subdivision} of a path at \(M\) groups intervals by the integer \(\lfloor Mt_I\rfloor\). Define \(B_M(a)\) to be the largest occupied ancestor \(B\) of \(I_a\) satisfying
+\[
+ \lfloor Mt_B\rfloor=\lfloor Mt_{I_a}\rfloor .
+\]
+It exists since \(I_a\) itself qualifies. Thus the decision to enlarge \(I_a\) uses the sum of the densities along the path. When those densities are small the enlargement can span many generations.
+
+\begin{prop}[Changing lengths]\label{transfer}
+Let \(q\ge2\), \(K\ge1\). In each slot take
+\[
+ W_i=\sum_{\nu} c_{i\nu}\psi_{i\nu},\qquad
+ H_i=\sum_{\nu}|c_{i\nu}|\psi_{i\nu},\qquad
+ \|H_i\|_{100m,A}\le K ,
+\]
+with \(\psi_{i\nu}\in\Nils(q)\), real coefficients of absolute sum at most \(e^q\), and at most \(e^q\) terms. For \(0<\xi<1\) there is \(R=(2+q+K+\xi^{-1})^C\) such that if \(\max(\alpha_I,|I|^{-1})\le 1/R\) on every occupied \(I\), one can choose an integer \(M\le R\) for which
+\begin{equation}\label{trans}
+ \sum_a w_a|A_{N_a}(W,x_a)-A_{L_a}(W,x_a)|\le \xi |A|
+\end{equation}
+simultaneously for every choice \(N_a\le L_a\le |B_M(a)|\) with \(x_a+b_iL_a\in A\) for all \(i\).
+\end{prop}
+
+To see how this will be used, suppose first that an entry can be moved from \(I_a\) to \(B_M(a)\). We can take \(L_a=n(B_M(a),x_a)\). If this length is too short for admissibility there, the same estimate permits stopping at an intermediate ancestor. This flexibility will also allow us to respect the order of the hosts at a center.
+
+The polynomial dependence on \(q\) matters. Applying a bound for a single product and summing the absolute coefficients could cost \(e^{mq}\). The proof of Proposition~\ref{transfer} ends in Section~\ref{bapp}.
+
+\subsection{A maximal estimate with selected lengths}
+We shall compare approximations in several intervals at once. The next lemma keeps track of the multiplicity of these intervals.
+\begin{lem}\label{reads}
+Let a finite collection of entries in a root \(P\), \(|P|=H\), satisfy \eqref{site}. Assign each entry to a group indexed by a dyadic interval \(A=A(a)\) through its center. Let \(F^A\) be a function on \(A\), extended by zero to \(\Z\). Give each pair \((A,y)\), \(y\in A\), mass \(1/H\) under \(\nu\). For arbitrary positive lengths \(L_a\), give each \((a,n)\), \(n\in[L_a]\), mass \(w_a/(HL_a)\) under \(\omega\). Then for \(1\le t<s<\infty\),
+\begin{equation}\label{read}
+ \big\| F^{A(a)}(x_a+b_i n)\big\|_{t,\omega}
+       \lesssim_{s,t} \|F\|_{s,\nu},\qquad F(A,y)=F^A(y).
+\end{equation}
+\end{lem}
+\begin{proof}
+For a finitely supported function \(G\) on \(\Z\) define
+\(\mathcal M G(x)=\sup_{J\ni x}\E_{y\in J}|G(y)|\), over all finite integer intervals. Put \(G_A=|F^A|^t\). The \(L_a\) sampled points are distinct and lie in an interval through \(x_a\) of size at most \((1+b_*)L_a\). Since \(\sum_a w_a/H\le1\), H\"older's inequality followed by \eqref{site} bounds the \(t\)-th power on the left by
+\[
+ (1+b_*)\left(\sum_a\frac{w_a}{H}(\mathcal M G_{A(a)}(x_a))^{s/t}\right)^{t/s}
+ \le (1+b_*)\left(\frac1H\sum_A\sum_{x\in A}(\mathcal M G_A(x))^{s/t}\right)^{t/s}.
+\]
+For completeness, at height \(\lambda>0\) choose disjoint witnessing intervals in order of decreasing size. Every omitted interval meets a chosen interval of at least its own size, so the threefold enlargements of the chosen intervals cover the level set. This proves the weak bound \(3\|G\|_{\ell^1}/\lambda\). Applying it at height \(\lambda/2\) to \(|G|\one_{\{|G|>\lambda/2\}}\) and integrating against \(u\lambda^{u-1}\dd\lambda\) yields
+\(\|\mathcal M G\|_{\ell^u}^u\lesssim_u\sum_x|G(x)|^u\) for \(u>1\). Take \(u=s/t\) in the last display.
+\end{proof}
+
+\section{Increasing the density of the occupied intervals}\label{moving}
+
+We now prove Proposition~\ref{move} from Propositions~\ref{adj} and~\ref{transfer}. If each occupied interval has density at least \(\sigma\), then \(\sum_{I\ {\rm occupied}}|I|\le H/\sigma\) by \eqref{site}. The task is to obtain a suitable \(\sigma\) at small cost, starting with an arbitrarily small positive density.
+
+\begin{lem}[One increase in density]\label{oneincrease}
+Let \(P,H,v\) and the ordered entries be as in Proposition~\ref{move}, and suppose every occupied host has density at least \(e^{-p}\). For \(0<\varepsilon<1/2\) suppose
+\begin{equation}\label{gap}
+ p\ge 2p'\ge4,\qquad e^{-p'}(2+p+\varepsilon^{-1})^{C_1}\le\varepsilon
+\end{equation}
+where \(C_1\) is a sufficiently large fixed constant. Then operations costing at most \(\varepsilon H\) leave every occupied host with density at least \(e^{-p'}\), preserving host order at each center. Here \(p'\) is a second density parameter.
+\end{lem}
+
+\begin{proof}[Proof of Proposition~\ref{move} assuming Lemma~\ref{oneincrease}]
+We allow a larger cost in the last steps, since the number of steps can depend on the initial list. Put
+\[
+ \varepsilon_j=\frac{\eta}{10(j+1)^2},\qquad
+ p_0=C_2\log(100/\eta),\qquad
+ p_j=\exp\big(p_{j-1}/(8C_1)\big)\quad(j\ge1).
+\]
+Choose \(C_2\) large enough that \(p_j\ge2p_{j-1}\) and \(p_j\ge \varepsilon_j^{-1}\) for every \(j\ge1\). Indeed the first holds for every sufficiently large starting value and then \(p_{j-1}\ge 2^{j-1}p_0\), which implies the second. The left side of the second condition in \eqref{gap} is at most \(4^{C_1}\exp(-7p_{j-1}/8)\le\varepsilon_j\) after this choice. For the given finite list start at any \(j\) with \(e^{-p_j}\) below its least positive density. Apply the lemma with the successive triples \((p_j,p',\varepsilon_j)\), where \(p'=p_{j-1}\), in decreasing order down to \(j=1\). The costs sum to at most \(\eta H\) and the final total weight is at most \(H\), proving the bound \(e^{p_0}H\) for the sum of sizes. The empty list needs no changes.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{oneincrease}]
+We construct an approximation valid both on the old intervals and on the intervals to which entries may be moved. We then change the lengths for that approximation. The order of these operations will make the size cutoff independent of the cardinality of the root.
+
+\head{Step 1. Choosing the tolerances}
+Put \(a_0=\varepsilon/100\). Leave every host of density at least \(e^{-p'}\) fixed and call it dense. The other occupied hosts are sparse. We discard sparse hosts of size below \(\exp(Q_0)\), where \(Q_0\) will be a fixed polynomial in \(2+p+\varepsilon^{-1}\). This costs at most \(e^{-p'}(1+Q_0/\log 2)H\le a_0H\) by disjointness at each size and \eqref{gap}. We will choose all the polynomial bounds before fixing \(C_1\).
+
+For \(i=1,\ldots,m\), in that order, choose tolerances \(a_i\), step sizes \(\lambda_i\), limits \(T_i\) on numbers of updates and resulting size bounds \(B_i\) by
+\[
+ a_i=\frac{a_0}{m\prod_{j<i}B_j},\quad
+ \lambda_i=\frac{a_i}{C_0^2},\quad
+ T_i=\left\lceil\frac{mC_0^2}{a_0a_i^2}\right\rceil,\quad
+ B_i=1+T_i\lambda_i C_0 .
+\]
+The empty product is one. All these quantities and their reciprocals are polynomially bounded in \(\varepsilon^{-1}\). Put \(T_*=\sum_iT_i\) and
+\[
+ p_*=p+\log\big((1+\textstyle\prod_iB_i)/a_0\big).
+\]
+
+\head{Step 2. A single approximation on a chain of intervals}
+Here \(p_*\) accounts for passing from weighted centers to sets of distinct centers. Start with \(g_i=0\) on \(P\). Visit the remaining sparse hosts and all their ancestors from largest to smallest. At a visited \(J\) require for every \(i\)
+\begin{equation}\label{test}
+ \E_{x\in F}\abs{\E_{n\le N_x}
+ (v_i-g_i)(x+b_i n)\prod_{j\ne i}u_j(x+b_j n)}\le a_i
+\end{equation}
+for all sets \(F\) of at least \(e^{-p_*}|J|\) distinct centers with arbitrary lengths admissible in \(J\) and all real one-bounded \(u_j\) on \(J\). Each \(u_j\) is shared by the entire set. If this fails take the adjoint \(D\) from \eqref{dualdef} on \(J\), taking \(E=F\) and choosing \(\chi(x)\) to be the sign of the inner average, with sign zero at zero. By \eqref{dualdef}, \(\sum_{y\in J}(v_i-g_i)(y)D(y)>a_i|J|\). Add \(\lambda_i D\) to \(g_i\) on \(J\). Then \(\sum_P|v_i-g_i|^2\) decreases by at least
+\[
+ (2\lambda_i a_i-\lambda_i^2 C_0^2)|J|=a_i^2 C_0^{-2}|J|.
+\]
+Consequently the sum of the interval sizes for all updates of slot \(i\), counting repeats, is at most \(C_0^2a_i^{-2}H\). The decrease also ensures finite termination. Repeat until \eqref{test} holds, with one stopping rule. Upon the \((T_i+1)\)-st update in slot \(i\) along the path from \(P\), stop that branch and discard all sparse entries hosted at or below that interval. The number of updates along the path through a site has sum over sites equal to the sum of the update-interval sizes. Consequently \eqref{site} bounds the discarded weight by \(\sum_i C_0^2a_i^{-2}H/T_i\le a_0H\).
+
+Group each surviving sparse host \(I\) by its smallest ancestor \(A\) with an update, including itself, using \(P\) by default. Write \(g^A\) for the functions on \(A\) saved at the end of its visit. A grouping interval means a distinct interval \(A\) receiving at least one surviving host. We have
+\begin{equation}\label{mass}
+ \sum_A\one_A\le T_*+1,\qquad
+ |g_i^A|\le B_i .
+\end{equation}
+Indeed the grouping intervals on a path are update intervals apart from the possible root. For every \(I\subseteq J\subseteq A\), \eqref{test} holds on \(J\) for \(g^A\), since no intermediate visit changed the model there. Replace the factors in order, dividing each earlier factor \(g_j^A\) by \(B_j\) when applying \eqref{test} and restoring the factors \(B_j\) outside. Telescoping the product from \(v\) to \(g^A\) in order costs at most \(\sum_i a_i\prod_{j<i}B_j=a_0\) in mean absolute error on every tested set.
+
+Now take any collection of entries admissible in such a \(J\) of total weight \(W\ge e^{-p}|J|\), with weight at most one per site. Draw at most one entry at each site, giving each its prescribed probability and drawing none with the remaining probability. Apply the last bound whenever the number drawn is at least \(e^{-p_*}|J|\), using the trivial bound otherwise. Taking expectations yields
+\begin{equation}\label{twoends}
+ \sum_a w_a|A_{N_a}(v,x_a)-A_{N_a}(g^A,x_a)|
+ \le a_0 W+(1+\textstyle\prod_i B_i)e^{-p_*}|J|\le 2a_0 W .
+\end{equation}
+This applies also to future lengths, since the tests allowed every admissible choice. The only information we will need about the new entries is a lower bound on their total weight in each destination interval.
+
+\head{Step 3. Sums of positive tests}
+Fix \(w\) as in Proposition~\ref{adj}. Put \(u=(1+w)/2\), \(u'=u/(u-1)\) and \(r=\max(100m,2mu')\). For each update used in \(g_i^A\), apply Proposition~\ref{adj} with density parameter \(p_*+2\), exponent \(r\) and accuracy \(\rho_i\) to be chosen. In every \(g_i^A\) replace the terms \(\lambda_i D\) by \(\lambda_i D'\), obtaining \(W_i^A\), and let \(H_i^A\) be the corresponding sum with absolute coefficients. On pairs \((A,y)\) use the measure \(\nu\) of Lemma~\ref{reads}, and let \(W_i,g_i,H_i\) denote the families with values \(W_i^A,g_i^A,H_i^A\) at that pair. Then
+\begin{equation}\label{nu}
+ \|W_i-g_i\|_{w,\nu}\le C_*\rho_i,\qquad
+ \|H_i\|_{r,\nu}\le C_*(2+\rho_i^{-1})^C ,
+\end{equation}
+where \(C_*\) may increase polynomially in \(2+T_*\). Indeed the \(s\)-th power of a sum of at most \(T_*\) absolute values costs \(T_*^{s-1}\) times the sum of the powers. Each update is counted at most \(T_*+1\) times per site by \eqref{mass}, and its norm bound in \eqref{ad} is used on its full update interval. In each slot the sum of the sizes of the update intervals used, counting repeated updates separately, is at most \(T_*H\) by Step 2. More explicitly, if \(\mathcal U_i\) indexes those updates and \(J_b\) is the interval of update \(b\), then
+\[
+ \|W_i-g_i\|_{w,\nu}^w\le
+ \frac{T_*^{w-1}(T_*+1)}H\sum_{b\in\mathcal U_i}|J_b|\lambda_i^w\rho_i^w .
+\]
+The same calculation with \(r\) and the last estimate of \eqref{ad} controls \(H_i\). In particular there is no loss from restricting an approximation to a very small subinterval.
+
+
+Assign each entry to its group \(A\). For any lengths \(L_a\) keeping the sampled points in \(A\) use the measure \(\omega\) of Lemma~\ref{reads}.
+Telescope the product from \(g^A\) to \(W^A\) in order. In slot \(i\), use \eqref{nu} and \eqref{read} with \(t=u,s=w\) for the error and \(t=r/2,s=r\) for earlier factors. Since \(1/u+2m/r\le1\), H\"older bounds the \(L^1(\omega)\) error of this step by
+\[
+ C_*\rho_i\prod_{j<i}(2+\rho_j^{-1})^C\prod_{j>i}B_j .
+\]
+Choose the \(\rho_i\) successively to make each expression at most \(a_0/m\). Their reciprocals are bounded polynomially in \(\varepsilon^{-1}\), since the number of slots is fixed. This proves, uniformly in all the lengths just described,
+\begin{equation}\label{model}
+ \sum_{A}\sum_{a\ {\rm grouped\ at}\ A}w_a
+    |A_{L_a}(g^A,x_a)-A_{L_a}(W^A,x_a)|\le a_0 H .
+\end{equation}
+By \eqref{nu} discard groups with some \(\|H_i^A\|_{100m,A}>K\), for \(K\) polynomial in \(\varepsilon^{-1}\) large enough that their total size is at most \(a_0 H\). Here one uses \(r\ge100m\) and sums \(K^{-r}\sum_{i=1}^m\sum_{y\in A}|H_i^A(y)|^r\) over \(A\).
+
+The complexity and the logarithms of the counts and coefficient sums are bounded by a common \(q\) polynomial in \(2+p+\varepsilon^{-1}\), by Proposition~\ref{adj} and the bound on updates per path. Apply Proposition~\ref{transfer} in each remaining \(A\) with only its own grouped entries and \(\xi=a_0/(T_*+1)\). Recompute \(\alpha_I,t_I\) with these entries. The required \(R\) is again polynomial in \(2+p+\varepsilon^{-1}\). Fix \(Q_0\) to dominate all the exponents in the lower bounds on \(|I|\) in Proposition~\ref{adj} and \(\log R\). Every interval where an update was needed contains a sparse host of size at least \(e^{Q_0}\), so the earlier uses of Proposition~\ref{adj} are justified. Now \(|I|^{-1}\le 1/R\) by the initial cut and \(\alpha_I<e^{-p'}\le1/R\) by \eqref{gap}. All bounds were chosen independently of \(Q_0\). By \eqref{mass} the total cost in \eqref{trans} over all groups will be at most \(a_0 H\).
+
+\head{Step 4. Selecting the destination intervals}
+For a given group \(A\), write \(B(a)=B_M(a)\) for the subdivision in Proposition~\ref{transfer}. By \eqref{pathmass} the entries with \(t_{I_a}\ge R_0:=\lceil(T_*+1)/a_0\rceil\) have weight at most \(|A|/R_0\). Remove them at cost at most \(a_0H\) over all groups by \eqref{mass}. All subsequent decisions use the original subdivision of this group. For each \(0\le j<R_0M\) the distinct \(B(a)\) with \(\lfloor Mt_{I_a}\rfloor=j\) are disjoint, by maximality and nesting. Thus \(\sum_B|B|\le R_0 M|A|\) for this group.
+
+In each such \(B\), consider the two chains of halves containing its respective endpoints. They have total size at most \(4|B|\). Discard entries assigned to \(B\) whose old host is on either chain. Otherwise the path from \(B\) to the old host has a first pair of opposite choices, left then right or right then left. Let \(J\) be the interval just before this pair. It belongs to a boundary chain and the old host lies in its middle half. Propose \(J\) with length \(n(J,x_a)\). This is at least \(N_a\), and at least \(\lfloor |J|/(4b_*)\rfloor\). Since it is also a positive integer, it is at least \(|J|/(8b_*)\), hence admissible even with slopes of both signs.
+
+At a fixed center the proposed intervals are ordered. Within a given \(B\) the first opposite choices coincide. For nested old hosts with different subdivision indices in the same group, the lower \(B\) is strictly inside the upper old host, by monotonicity of \(t_I\) down the path. For different groups the lower \(A\) is strictly inside the upper old host, since a new update separated the groups. To preserve order also with the fixed dense entries, replace the proposal by the first dense host \(K\) used at this center on the path from the old host up to \(J\), if one exists. This truncation preserves order since the next dense host is nondecreasing as one goes up the list. Use \(n(K,x_a)\), admissible by the existing entry. Both destinations are between \(I_a\) and \(B(a)\).
+
+
+\head{Step 5. The new density and the total cost}
+For proposals unaffected by the truncation collect entries in one group with the same \(B,J\) and discard a collection of weight less than \(e^{-p'}|J|\). Together with the boundary-chain discard this costs at most
+\[
+ 8e^{-p'}R_0R(T_*+1)H\le a_0 H
+\]
+by \eqref{gap}. For truncated proposals collect entries with the same \(A,K\), discarding collections of weight less than \(e^{-p}|K|\). The fixed dense entries at \(K\) already ensure the new density. Dense host sizes sum to at most \(e^{p'}H\), and each \(K\) is contained in at most \(T_*+1\) grouping intervals by \eqref{mass}. Hence this last discard costs at most \(e^{p'-p}(T_*+1)H\le a_0H\).
+
+Every occupied host now has density at least \(e^{-p'}\). To bound the change in \(v\), compare in the order
+\[
+ A_{N_a}(v)\,,\quad A_{N_a}(g^A)\,,\quad A_{N_a}(W^A)\,,\quad
+ A_{L_a}(W^A)\,,\quad A_{L_a}(g^A)\,,\quad A_{L_a}(v),
+\]
+all at \(x_a\), with \(L_a\) the final length. The first comparison uses \eqref{twoends} on the \emph{full original} population of each surviving old host, restricting its nonnegative error sum afterwards. The last uses \eqref{twoends} on the retained destination collections, which all meet the weaker threshold \(e^{-p}\). Every destination lies between its old host and \(A\). Apply \eqref{model} twice and \eqref{trans} once, leaving discarded lengths fixed in these inequalities. The total movement costs at most \(7a_0H\). The six discards were the small hosts, the stopped branches, the groups with large majorants, the large values of \(t_I\), the boundary chains together with small untruncated collections, and the small truncated collections. Their total cost is at most \(6a_0H\). Each use of \eqref{gap} involved \(e^{-p'}\) times a fixed polynomial in \(2+p+\varepsilon^{-1}\), since \(e^{p'-p}\le e^{-p'}\). A single \(C_1\) suffices. The sum of all costs is at most \(13a_0H<\varepsilon H\).
+\end{proof}
+
+\section{Positive comparison under translation}\label{ad:section}
+Throughout this section \(G=\Z/N\Z\) with \(N\) an odd prime. The density of a set is its cardinality divided by \(N\). Norms and expectations on \(G\) use uniform probability. Our aim is to lower the degree of a testing inequality by one when we introduce a translate of a fixed nonnegative function. Uniformity over the lower-degree tests is needed for the induction.
+\begin{prop}[Positive comparison]\label{ad:comparison}
+Let \(d\ge1,\ p\ge2,\ 0<\beta\le1,\ 0<\epsilon<1\), \(V=2+p+\epsilon^{-1}+\beta^{-1}\), \(P=V^{C_d}\) with \(C_d\) sufficiently large, and \(N\ge e^P\). Suppose \(0\le f,J\le e^p\), \(g\ge0\) and \(\|g\|_{1+\beta}\le e^p\). If
+\begin{equation}\label{ad:assumption}
+ \E(f-g)\psi\le e^{-P}\quad(\psi\in\Nils_d(P)),
+\end{equation}
+then outside a set of shifts of density at most \(e^{-p}\) we have simultaneously
+\begin{equation}\label{ad:conclusion}
+ \E_y(f-(1+\epsilon)g)(y)J(y+h)\psi'(y)\le e^{-p}
+                  \qquad(\psi'\in\Nils_{d-1}(p)).
+\end{equation}
+\end{prop}
+
+The fixed-slack, bounded-weight theorem in \cite[Theorem C.1]{AP} motivates this statement. Here the exponent is independent of \(\epsilon\), and we only assume a moment bound on \(g\). In Section~\ref{apos}, \(\epsilon\) will tend to zero with the desired accuracy. This is why we give the quantitative degree-one argument in Appendix~\ref{base}.
+
+\begin{proof}
+The case \(d=1\) is Lemma~\ref{basecase}. Suppose \(d\ge 2\) and the result holds at \(d-1\).  If the
+conclusion fails, for more than \(e^{-p}N\) shifts there is a test
+\(T_h\) of the stated degree and complexity with
+\(\E_y a(y)J(y+h)T_h(y)>e^{-p}\), where \(a=f-(1+\epsilon)g\).
+We need a bounded function to apply Property~\ref{n:rec}.  Here we
+can clip at a height chosen from the desired output accuracy,
+because the reconstruction will take values in \([0,1]\).
+Put
+\[
+ h_1=10(p+1)/\beta,\qquad
+ a_1=f-(1+\epsilon)\min(g,e^{h_1}),\qquad v=h_1+3 .
+\]
+For any function \(0\le S\le1\), the integrand
+\((a_1-a)(y)J(y+h)S(y)\) is bounded above by
+\(2e^p g(y)\one_{\{g(y)>e^{h_1}\}}\).  The moment bound on
+\(g\) yields, uniformly for all \(h\),
+\[
+ 0\le \E_y (a_1-a)(y)J(y+h)S(y)
+ \le 2\exp((2+\beta)p-\beta h_1)\le e^{-p}/10.
+\]
+Apply Property~\ref{n:rec} with \(A=a_1\).  We have
+\(|a_1|\le e^v\), the density of the violating shifts exceeds
+\(e^{-v}\), and their correlations are still larger than
+\(e^{-p}\) since \(a_1\ge a\).  On the retained set, use the
+reconstruction error and then the tail bound with \(S=S_h\) to get
+\[
+ \E_y a(y)J(y+h)S_h(y)
+   > e^{-p}-e^{-v}-e^{-p}/10 >e^{-p}/2 .
+\]
+The tail cost was paid once for the whole reconstruction.  We
+are now working with the original \(g\).
+
+Here \(R\) is the bound in Property~\ref{n:rec} and \(A_i,B_j,C_{ij,h}\) are the tests of \eqref{recover}.  For each fixed pair \(i,j\)
+use the induction hypothesis at degree \(d-1\) with functions
+\[
+ fA_i,\qquad gA_i,\qquad JB_j
+\]
+and with the same \(\beta,\epsilon\), output parameter
+\(q=4R+2p+10\), and input budget
+\(P'=(2+q+\epsilon^{-1}+\beta^{-1})^{C_{d-1}}\).
+These functions satisfy the cap and moment requirements, since
+the partition functions take values in \([0,1]\) and \(q\ge p\).
+For \(T\in\Nils_{d-1}(P')\) the tested difference is
+\(\E(f-g)A_iT\).  By Property~\ref{n:basic} the product \(A_iT\) has degree at most \(d\)
+and complexity polynomial in \(R+P'\).  Because \(d\) is fixed,
+\(R,q,P'\) are all bounded by fixed powers of \(V\).
+Enlarge \(C_d\) to cover \(R,P'\) and these product complexities.
+Then \eqref{ad:assumption} gives a bound \(e^{-P}\le e^{-P'}\)
+and the lower bound on \(N\) covers both applications.
+
+There are at most \(e^{2R}\) pairs.  Their combined exceptional
+density is at most \(e^{2R-q}<e^{-R}\).  Choose a retained \(h\)
+outside this union.  For this \(h\), each estimate holds for all
+tests of degree \(d-2\) and complexity at most \(q\), including
+\(C_{ij,h}\).  Hence
+\[
+ \begin{aligned}
+ \E_y a(y)J(y+h)S_h(y)
+ &=\sum_{i,j}\E_y a(y)A_i(y)(JB_j)(y+h)C_{ij,h}(y)\\
+ &\le e^{2R-q}<e^{-p}/2 .
+ \end{aligned}
+\]
+This is the required contradiction.
+\end{proof}
+
+\section{Proof of the signed adjoint estimate}\label{apos}
+
+\subsection{A signed testing inequality}
+In this section \(G=\Z/n\Z\) with \(n\) an odd prime. The testing inequality below will be iterated by removing one factor with Cauchy--Schwarz. This produces a pair of translates of the same dual function, which is the reason for proving Proposition~\ref{ad:comparison} first. We continue to use probability norms. Fix \(0\le d\le m-1\), \(p\ge2\), distinct nonzero residues \(c_1,\ldots,c_d\), and a function \(\mu:G\to[0,e^p]\) with \(\E\mu=1\). Here \(\mu\) denotes a density relative to uniform measure. For real one-bounded functions \(\chi,u_1,\ldots,u_d\) on \(G\) let
+\begin{equation}\label{cycD}
+ D(y)=\E_x\mu(x)\chi(x)\prod_{j=1}^d u_j(y+c_jx).
+\end{equation}
+Thus \(|D|\le1\). All functions in the testing and duality arguments of this section are real-valued. We use the probability pairing \((F,u)\mapsto \E_y F(y)u(y)\).
+
+\begin{lem}\label{signlem}
+For \(0<\delta<1\) define \(a_0(\delta)=\delta/8\) and
+\(a_d(\delta)=a_{d-1}(\delta^2/3)/4\) for \(d\ge1\). In particular \(a_d(\delta)=c_d^*\delta^{2^d}\) for constants \(c_d^*>0\). For \(0<\beta\le1\), \(W\ge0\), \(\|W\|_{1+\beta}\le1\), and \(|F|\le1\), there is \(Q=(2+p+\delta^{-1}+\beta^{-1})^{C_d}\) such that if \(n\ge e^Q\), then
+\begin{equation}\label{signed}
+ \left.
+ \begin{aligned}
+ |\E F\psi|&\le a_d(\delta)\E(1+W)\psi+e^{-Q}\\
+ &\hspace{1em}\text{for every }\psi\in\Nils_d(Q)
+ \end{aligned}
+ \right\}\quad\Longrightarrow\quad |\E FD|\le\delta .
+\end{equation}
+Here \(\E(1+W)\psi\) means \(\E_y(1+W(y))\psi(y)\), and the same convention applies to other products.
+\end{lem}
+\begin{proof}
+When \(d=0\), \(D\) is a constant of modulus at most one. Test against one and use \(\E W\le1\). Suppose the lemma holds at \(d-1\). Put
+\[
+ \delta_1=\delta^2/3,\qquad a=a_d(\delta),\qquad
+ p_1=2p+\log(1/\delta_1),
+\]
+and let \(Q'\) be the bound from the induction hypothesis at \((p_1,\delta_1,\beta)\). Choose \(q\ge Q'+2\) large enough that \(4e^{p-q}\le\delta_1\). These choices are polynomial in \(2+p+\delta^{-1}+\beta^{-1}\).
+
+Write \(F_+=\max(F,0)\), \(F_-=\max(-F,0)\). Apply Proposition~\ref{ad:comparison} at parameter \(q\) with \(\epsilon=a\), taking
+\[
+ f=1\pm F,\qquad g=1+a(1+W),\qquad J\in\{F_+,F_-\}.
+\]
+These functions satisfy its size bounds and \eqref{signed} supplies \eqref{ad:assumption} when \(Q\) dominates the comparison threshold, possible with the stated polynomial dependence. Indeed \(a^{-1}\) is polynomial in \(\delta^{-1}\). For each sign, \(f-(1+a)g\) is bounded below by \(\pm F-(2a+a^2)(1+W)\). Use the plus sign for \(F_+\), the minus sign for \(F_-\), add the two inequalities, and interchange the signs for the other direction. Since \(F_++F_-\le1\), outside a fraction \(4e^{-q}\) of shifts, for all \(\psi'\in\Nils_{d-1}(q)\),
+\[
+ |\E_y F(y)F(y+h)\psi'(y)|
+ \le(2a+a^2)\E(1+W)\psi'+2e^{-q}.
+\]
+Since \(2a+a^2\le4a=a_{d-1}(\delta_1)\) and \(2e^{-q}\le e^{-Q'}\), this meets the preceding test condition with the same \(W\).
+
+
+To use this estimate, put \(z=y+c_dx\). Cauchy--Schwarz in \(z\) gives
+\[
+ |\E FD|^2\le
+ \E_z\left|\E_x\mu(x)\chi(x) F(z-c_dx)
+                \prod_{j<d}u_j(z+(c_j-c_d)x)\right|^2 .
+\]
+Expand in \(x,x+t\) and set \(y=z-c_dx\). Define \(m_t=\E_x\mu(x)\mu(x+t)\). For \(m_t>0\) let \(D_t\) be \eqref{cycD} with the last slot removed and the substitutions
+\[
+ \mu(x)\mapsto\frac{\mu(x)\mu(x+t)}{m_t},\qquad
+ \chi(x)\mapsto\chi(x)\chi(x+t),\qquad
+ u_j(z)\mapsto u_j(z)u_j(z+(c_j-c_d)t).
+\]
+With zero weights omitted, the preceding upper bound is at most
+\[
+ \E_t m_t\big|\E_y F(y)F(y-c_dt)D_t(y)\big|.
+\]
+Now \(\E_t m_t=1\) and \(m_t\le e^p\). The \(m_t<\delta_1\) contribute at most \(\delta_1\), and the exceptional shifts contribute at most \(4e^{p-q}\le\delta_1\) since \(t\mapsto-c_dt\) is a bijection. Otherwise the new density is bounded by \(e^{2p}/\delta_1=e^{p_1}\) and the preceding test inequality permits the induction hypothesis. This costs at most another \(\delta_1\), giving \(3\delta_1=\delta^2\).
+\end{proof}
+
+\begin{lem}[Removing the pointwise restriction on the dual function]\label{unboundeddual}
+Fix \(w\) as in Proposition~\ref{adj}, \(r\ge2\) and \(0<\delta<1\). There are \(a>0\) with \(a^{-1}\le(2+\delta^{-1})^C\) and \(Q\le(2+p+r+\delta^{-1})^C\) such that, whenever \(n\ge e^Q\), \(\|F\|_{w'}\le1\), \(W\ge0\), and \(\|W\|_{r'}\le1\),
+\[
+ |\E F\psi|\le a\E W\psi+e^{-Q}\quad(\psi\in\Nils_d(Q))
+ \quad\Longrightarrow\quad |\E FD|\le\delta .
+\]
+\end{lem}
+\begin{proof}
+Put \(\beta=r'-1\in(0,1]\), and let \(F_0=M^{-1}\max(-M,\min(F,M))\) for \(M\ge1\). For \(E=|F|\one_{\{|F|>M\}}\), using \(|F|^{r'}\le M^{r'-w'}|F|^{w'}\) on this tail yields
+\[
+ \|F-MF_0\|_1\le M^{1-w'},\qquad
+ \|(aW+E)/M\|_{r'}\le a/M+M^{-w'/r'}.
+\]
+Since \(w'/2>2^d\), we can choose \(M\) polynomial in \(2+\delta^{-1}\) such that \(M^{1-w'}\le\delta/2\) and \(M^{-w'/2}\le a_d(\delta/(2M))/2\). Set \(a=M a_d(\delta/(2M))/2\). Then
+\[
+ W_0=\frac{aW+E}{M a_d(\delta/(2M))}
+ \quad\text{satisfies}\quad \|W_0\|_{r'}\le1,
+\]
+because \(r'\le2\). For \(\psi\in\Nils_d(Q)\), positivity implies \(|\E F_0\psi|\le a_d(\delta/(2M))\E W_0\psi+e^{-Q}/M\) under the test hypothesis. Apply Lemma~\ref{signlem} at accuracy \(\delta/(2M)\), enlarging \(Q\) accordingly. Since \(\beta^{-1}=r-1\), this is within the claimed bounds. Finally \(|D|\le1\), so \(|\E FD|\le M\delta/(2M)+\delta/2\).
+\end{proof}
+
+\subsection{Duality with a positive majorant}
+\begin{lem}\label{cyclicapprox}
+For \(D\) in \eqref{cycD}, the conclusion of Proposition~\ref{adj} holds on \(G\) with tests in \(\Nils_d(q)\), provided \(q=(2+p+r+\rho^{-1})^C\) and \(n\ge e^q\).
+\end{lem}
+\begin{proof}
+Take \(\delta=\rho/3\), and \(a,Q\) from Lemma~\ref{unboundeddual}. Let \(\mathcal K\) be the closed convex hull in \(\R^G\times\R^G\) of zero and the pairs
+\((\pm e^Q\psi,e^Q\psi)\), \(\psi\in\Nils_d(Q)\). The second component records the sum formed with absolute coefficients. We claim that \(\mathcal K\) meets
+\[
+ \mathcal U=\{(D+v,z):\|v\|_w\le\delta,\ \|z_+\|_r\le a^{-1}\},
+ \qquad z_+(y)=\max(z(y),0).
+\]
+Otherwise strict separation of the compact convex set \(\mathcal K\) from the closed convex set \(\mathcal U\) supplies a functional \((u,z)\mapsto\E Fu-\E Jz\) whose infimum on \(\mathcal U\) exceeds its supremum on \(\mathcal K\). Negative \(z\) are unrestricted, so \(J\ge0\). Also \(F\ne0\) by testing \((D,0)\) and \((0,0)\). Normalize \(\|F\|_{w'}=1\). Computing the two extrema yields
+\[
+ \E FD-\delta-a^{-1}\|J\|_{r'}>
+ e^Q\max\big(0,\sup_{\psi\in\Nils_d(Q)}(|\E F\psi|-\E J\psi)\big).
+\]
+Since \(\E FD\le1\), the displayed inequality forces \(\|J\|_{r'}\le a\) and \(|\E F\psi|\le \E J\psi+e^{-Q}\) for every test in the family. Lemma~\ref{unboundeddual} with \(W=J/a\) contradicts \(\E FD>\delta\).
+
+Approximate a point in the intersection by a finite convex combination within \(\delta\) in both norms. Sample the atoms independently \(D_0\) times with these probabilities and average them. Pointwise, for \(k=\lceil r\rceil\), the \(2k\)-th moment of either error about its mean is at most
+\((2e^Q)^{2k}k^{2k+1}D_0^{-k}\). In the expansion only terms with every index repeated can survive, giving at most \(kD_0^k k^{2k}\) terms. Integrating and adding the two bounds shows that \(D_0=\lceil(20ke^Q/\delta)^2\rceil\) suffices for some choice to have both errors at most \(\delta\). The second coordinate records the absolute coefficients of the first, with the sampled terms kept separately. Its \(L^r\) norm is at most \(a^{-1}+2\delta\), while the \(L^w\) error in the first coordinate is at most \(3\delta\). This proves the cyclic version of \eqref{ad} after increasing the polynomial exponent.
+
+\end{proof}
+
+\subsection{The integer interval}
+\head{Primes for the finite embeddings}
+We use a prime between \(n\) and \(2n\) for sufficiently large \(n\). Indeed \(\prod_{p\le x,\ p\ \mathrm{prime}}p\le4^x\) by induction on integers, since primes \(a+1<p\le2a+1\) divide \(\binom{2a+1}{a}\le4^a\), and the even step is immediate for \(2a>2\). In \(\binom{2n}{n}\) the power of any prime dividing it is at most \(2n\), by subtracting the factorial valuations term by term, and primes \(2n/3<p\le n\) are absent for large \(n\). Without a prime in the desired range we would have
+\[
+ 4^n/(2n+1)\le\binom{2n}{n}\le(2n)^{\sqrt{2n}}4^{2n/3},
+\]
+impossible for large \(n\).
+
+\begin{proof}[Proof of Proposition~\ref{adj}]
+By Property~\ref{n:basic}, translation of the resulting tests back to \(I\) costs only a polynomial change in complexity. Translate \(I\) to \([0,H)\cap\Z\), \(H=|I|\), and take a prime \(H<n<2H\) with \(H>2b_*\). Take \(\mu=n\one_E/|E|\le e^p\). In slot \(j\ne i\) use \(c_j=b_i/b_j-1\) and \(\widetilde u_j(z)=u_j((b_j/b_i)z)\) in the cycle with inputs extended by zero, relabeling the \(m-1\) other slots. For \(y=x+b_i t\) with \(1\le t\le N_x\), this evaluates to \(u_j(x+b_jt)\). Indeed \((b_j/b_i)(y+c_jx)=x+b_jt\) in the cycle, and the right-hand side is in the ordinary interval by admissibility. Absorb \(H/(C_0N_x)\) into \(\chi(x)\), leaving the common factor \(C_0\). We must still require \(y\equiv x\bmod |b_i|\) and \(y\) between \(x\) and \(x+b_iN_x\), excluding the first endpoint.
+
+Group centers by residue and by the two endpoints rounded down to multiples of \(\vartheta H\). There are \(O_b(\vartheta^{-2})\) groups. Apply Lemma~\ref{cyclicapprox} separately, multiplying the center sign by the group indicator and keeping the same \(\mu\). The congruence is a degree-one test by linear interpolation on the \(|b_i|\)-point circle grid. For the interval use a ramp, between zero and one, tapering inside each rounded endpoint over distance \(\vartheta H\) and extended periodically with period \(4H\). This is a circle test with Lipschitz bound \(4/\vartheta\). For each center at most \(O(\vartheta H+1)\) sites change, so before cyclic approximation the normalized \(L^w\) error is \(O((\vartheta+H^{-1})^{1/w})\) by averaging the individual errors. Take \(\vartheta\) a sufficiently small multiple of \(\rho^w\) and \(H\) sufficiently large. Property~\ref{n:basic} preserves the degree upon multiplication by these two tests since \(m-1\ge1\). Restricting the norms from the cycle costs at most two. Use cyclic accuracy \(\rho/(4C_0\,\#\text{groups})\) per group, and choose the ramp and rounding error above to be at most \(\rho/2\). The number of groups and reciprocal accuracies depend polynomially on \(2+\rho^{-1}\) alone, so summing the majorants preserves the independence in \eqref{ad}.
+
+This proves \eqref{ad}, since the total number of summands and the sum of their absolute coefficients remain bounded by \(e^q\) after increasing the exponent of \(q\).
+\end{proof}
+
+\section{Counting separated scales under a progression law}\label{prop:section}
+We prove the finite-dimensional estimate needed in Section~\ref{bapp}. All information about the sequences enters through a condition on sums of linear subspaces. The estimate is useful because the number of labels can be exponential in \(p\), while the required smallness of a scale probability will be only an inverse power of \(p\) when the other parameters are fixed. All parameters and indices are local to this section.
+
+Fix \(m\ge2\) and distinct integer slopes \(b_1,\ldots,b_m\). Let \(p\ge2\), let \(d\ge1\) be an integer and let \(\Omega_i\) be a set of at most \(\exp(p)\) labels in slot \(i\). On \(G=\Z/q\Z\), with \(q\) prime, prescribe probabilities
+\[
+ h_{i,u}(y)\ge0,\qquad \sum_{u\in\Omega_i}h_{i,u}(y)=1
+ \qquad (y\in G).
+\]
+A null label is an extra choice, included in \(\Omega_i\), which can be assigned any leftover probability. Choose \(x,n\) independently and uniformly in \(G\), then draw the labels independently at \(y_i=x+b_i n\) using these probabilities. Write \(T=(u_1,\ldots,u_m)\) for the tuple and put
+\[
+ \mathfrak a(x,n,T)=q^{-2}\prod_{i=1}^m h_{i,u_i}(x+b_i n),
+ \qquad \nu(T)=\sum_{x,n\in G}\mathfrak a(x,n,T),
+ \qquad \rho_i(u)=\E_{y\in G} h_{i,u}(y).
+\]
+For example, keeping only the label in slot \(i\) gives the probability \(\rho_i(u)\), since for each \(n\) the map \(x\mapsto x+b_i n\) is a bijection. We call the law obtained by summing out all but certain variables the \emph{marginal} on those variables.
+
+Let \(\pi\) be a nonnegative measure of mass at most one on a finite set of records \(e\). Each record has a tuple \(T(e)\), a nonnegative integer rank \(K(e)\), and a real linear subspace
+\[
+ L_e\subseteq \bigoplus_{i=1}^m E_{i,u_i(e)}
+ \subseteq \mathcal H,\qquad
+ \mathcal H=\bigoplus_{i=1}^m\bigoplus_{u\in\Omega_i} E_{i,u},
+ \qquad E_{i,u}=\R^d .
+\]
+The rank \(K(e)\) is a scale index. It can differ from \(\dim L_e\). Let \(B,D\ge1\), let \(\mu_i\) be probability measures on \(\Omega_i\), and let \(\eta\) be a subprobability on the nonnegative integers with atoms of mass at most \(h\). Assume
+\begin{equation}\label{prop:bounds}
+ \pi(T)\le D\nu(T),\qquad
+ \pi(K=k,u_i=u)\le B\eta(k)\mu_i(u)
+\end{equation}
+for every choice of the displayed variables. To form the left side of the first inequality we add the masses of all records with tuple \(T\), irrespective of their ranks. To form the second we retain the rank and just one label, summing over all other labels. The measures \(\mu_i\) can differ from \(\rho_i\).
+
+Fix \(C_{\mathrm{sep}}\ge1\). For every integer \(M\ge0\) let
+\[
+ g(M)=(2+p+d+M)^{C_{\mathrm{sep}}}.
+\]
+The separation hypothesis is that for any \(e,e_1,\ldots,e_M\) with
+\(K(e)\ge g(M)\) and \(K(e_j)\ge K(e)+g(M)\) for all \(j\), one has
+\begin{equation}\label{prop:sep}
+ L_e\not\subseteq\sum_{j=1}^{M} L_{e_j}.
+\end{equation}
+For \(M=0\) the sum is zero. In particular zero spaces at sufficiently small ranks cause no difficulty.
+
+\begin{thm}[Propagation on a progression law]\label{prop:main}
+Under \eqref{prop:bounds} and \eqref{prop:sep}, for \(0<\delta<1\) write
+\[
+ U=2+p+d+B+D+\delta^{-1}.
+\]
+There is a constant \(C\) depending only on \(m\), the slopes and \(C_{\mathrm{sep}}\) such that
+\[
+ h\le U^{-C},\qquad q\ge U^C
+ \quad\Longrightarrow\quad \pi(\text{all records})<\delta.
+\]
+\end{thm}
+
+
+\begin{lem}[Sampling a spanning set]\label{sample}
+Let \(a\) be a finitely supported random vector in \(\R^r\) with \(r\ge1\). Suppose \(\Pr(a\notin W)\ge\kappa>0\) for every proper linear subspace \(W\). The probability that \(R\) pairwise independent copies of \(a\) fail to span \(\R^r\) is at most \(4r^2/(R\kappa^2)\).
+\end{lem}
+\begin{proof}
+In the following display \({}^{\mathsf T}\) denotes transpose, and \(M\ge I\) means that \(M-I\) is positive semidefinite. Minimize
+\[
+ \sum_{v\ne0}\Pr(a=v)\log(v^{\mathsf T}Mv)
+          -\frac{\kappa}{2r}\log\det M,\qquad M\ge I
+\]
+over symmetric matrices. If the largest eigenvalue tends to infinity, pass to converging unit eigenvectors for it. Mass at least \(\kappa\) is nonorthogonal to their limit, contributing at least \(\kappa\) times the logarithm of that eigenvalue up to a bounded error. All other logarithms are bounded below. Since the determinant is at most the \(r\)-th power of the largest eigenvalue, the objective tends to infinity along this subsequence. Compactness of bounded closed sets of matrices now ensures existence of a minimizer. The right derivative in the direction \(zz^{\mathsf T}\), for every \(z\in\R^r\), gives
+\[
+ \sum_{v\ne0}\Pr(a=v)\frac{vv^{\mathsf T}}{v^{\mathsf T}Mv}
+       \ \ge\ \frac{\kappa}{2r}M^{-1}.
+\]
+Put \(X=M^{1/2}a/|M^{1/2}a|\) when \(a\ne0\) and \(X=0\) otherwise. Multiplying on both sides by \(M^{1/2}\) yields \(\Sigma:=\E XX^{\mathsf T}\ge\kappa I/(2r)\). Let \(\Sigma_R\) be the average of the \(R\) corresponding matrices \(XX^{\mathsf T}\). Write \(\|\cdot\|_F\) for the square root of the sum of squared entries. Pairwise independence cancels the cross terms, so
+\[
+ \E\|\Sigma_R-\Sigma\|_F^2=R^{-1}\E\|XX^{\mathsf T}-\Sigma\|_F^2
+ \le R^{-1}\E|X|^4\le R^{-1}.
+\]
+On failure to span, some unit vector is killed by \(\Sigma_R\), whence \(\|\Sigma_R-\Sigma\|_F\ge\kappa/(2r)\). Markov's inequality completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prop:main}]
+We call a bound polynomial if it is at most a fixed power of \(U\). Suppose the mass is at least \(\delta\). We process the records in increasing order of rank, deleting some of them and leaving the remaining masses unchanged. For each retained group of ranks we shall span their spaces modulo later records using polynomially many common labels. This is where the two different comparisons in \eqref{prop:bounds} enter.
+
+\head{Removing directions of small mass}
+Attach \((x,n)\) to each positive record \(e\) according to the reference law conditional on its tuple. Call the resulting triples edges, of mass
+\(\widetilde\pi(e,x,n)=\pi(e)\mathfrak a(x,n,T(e))/\nu(T(e))\).
+This preserves the rank and label law. At each fixed \((x,n,T)\) the total mass is at most \(D\mathfrak a(x,n,T)\). We use two types of vertices. Each edge meets the labels \((i,u_i)\) and the marked sites \((i,x+b_i n,u_i)\). Their respective reference masses \(r_v\) are \(\rho_i(u_i)\) and \(q^{-1}h_{i,u_i}(x+b_i n)\). At either kind of vertex \(v\) the direction of the edge is the projection of \(L_e\) onto that coordinate space \(E_{i,u_i}\), viewed as a subspace of \(\mathcal H\) by extending with zeros. The span at \(v\) is the sum of all its current incident directions.
+
+Set \(A=\lceil100mdB/\delta\rceil\), \(\gamma=\delta/(100md)\) and assume \(h\le1/A\). Partition ranks from zero to the maximum into successive intervals \(I_j\) ending when the \(\eta\)-mass reaches \(1/A\), keeping any final remainder. There are at most \(A+1\) intervals with masses at most \(2/A\). At any vertex, if some proper subspace of its current span misses directions of total incident edge mass less than \(\gamma r_v\), delete all edges whose directions there are not contained in that subspace. Repeat to exhaustion, obtaining \(Q_1\). Remove interval \(I_1\), repeat this pruning to get \(Q_2\), and continue. Thus \(Q_j\) is the collection just before interval \(I_j\) is removed. After the last interval the collection is empty. The mass lost to pruning over all stages is at most \(2md\gamma\), since each such deletion lowers the dimension at its vertex and \(\sum_v r_v=2m\).
+
+Write \(W_j(i,u)\) and \(V_j(i,y,u)\) for the spans at labels and marked sites in \(Q_j\). When examining \(I_j\), retain only its edges in \(Q_j\) with
+\[
+ W_j(i,u_i)=W_{j+1}(i,u_i),\qquad
+ \rho_i(u_i)\ge\tau:=\delta e^{-p}/(100mD)\quad\text{for every }i.
+\]
+The first test loses at most \(2mdB/A\) over all intervals, by the second inequality in \eqref{prop:bounds}, since each label span drops in at most \(d\) intervals. The second loses at most \(mDe^p\tau\) by the first inequality. These tests only restrict what we count, leaving the sets \(Q_j\) unchanged. At least \(\delta/2\) mass remains.
+
+\head{A common small space}
+Fix the interval \(I_j\). Write \(Q=Q_{j+1}\) for the edges left after its removal and subsequent deletions, and \(V,W\) for the corresponding spans. We claim there is a common polynomial-dimensional space \(S\) such that for every label of reference mass at least \(\tau\),
+\begin{equation}\label{shared}
+ W(i,u)\subset S+\sum_{e\in\mathcal A(i,u)} L_e
+\end{equation}
+with only polynomially many records from edges of \(Q\) in each list. The linear operation is simple. Express a projected vector \(v_i\) from \(L_e\) as the full vector minus its other components. These components belong to the spans at the other marked sites of the progression. Repeating this identity will suffice if all final sites use few labels in total.
+
+To sample a vector at a marked site \(v=(i,y,u)\) of positive reference mass, choose \(n\) uniformly, set \(x=y-b_i n\), draw the other labels by their probabilities and accept an edge of \(Q\) with individual probability \(\widetilde\pi(e,x,n)/(D\mathfrak a(x,n,T))\), rejecting with the unused probability. For every nonzero projected direction fix a basis once and for all. Draw uniformly from that basis, using zero on rejection or zero dimension. The conditional probability of generating \((x,n,T)\) is \(\mathfrak a(x,n,T)/r_v\), so the chance of accepting each incident edge is \(\widetilde\pi(e,x,n)/(D r_v)\). By pruning, the returned vector escapes any proper subspace of the site span with probability at least \(\kappa=\gamma/(dD)\). Lemma~\ref{sample} on this span (with the zero space automatic) shows that \(R=\lceil100d^2/\kappa^2\rceil\) pairwise independent trials suffice to span with failure probability below \(1/4\). Require \(q>R\) and \(q>\max_{a,i}|b_a-b_i|\).
+
+To reach all labels of reference mass at least \(\tau\), choose an integer \(t\ge1\) as specified below. We regard a site as formal when it is indexed by the coefficients of an expression in random shifts, even if the evaluated points happen to agree. Start at the \(2^t\) formal sites
+\[
+ y(c)=Y+\sum_{\ell=1}^t c_\ell Z_\ell,\qquad c\in\{0,1\}^t ,
+\]
+using independent uniforms \(Y,Z_\ell\) on \(G\). Distinct sites are pairwise independent by the rank of the two linear forms. A mark in slot \(i\) at a site \(y\) is a single draw from \((h_{i,u}(y))_{u\in\Omega_i}\). Draw one mark per formal site and slot using independent randomness conditional on the sites. For a given requested label return zero unless the mark is that label, and otherwise sample a basis vector of the site span, with the same convention at dimension zero. This escapes each proper subspace of \(W(i,u)\) with probability at least \(\kappa\tau\). Indeed, for a fixed proper subspace of \(W(i,u)\), the edges with projected direction escaping that subspace have mass at least \(\gamma\rho_i(u)\). Their marked sites have incident mass at most \(D r_v\) each. Hence the probability of seeing such a site with its requested mark is at least \(\gamma\rho_i(u)/D\). At that site at least one of at most \(d\) basis vectors escapes. Choose the least positive \(t\) with \(4me^p d^2/(2^t\kappa^2\tau^2)<1/4\). Then \(t=O_m(U)\). By Lemma~\ref{sample} and a union bound, with failure probability below \(1/4\) all requested labels are spanned by their observed site spans. For each label select at most \(d\) such sites whose spans together generate \(W(i,u)\), calling these its starts.
+
+
+\head{Sharing shifts across the starts}
+It remains to keep the number of terminal labels small. We will arrange for each step of a progression to cancel a fixed proportion of the original shift coefficients in every other slot. The same fresh shifts can be used at every site of one level because we only need a separate failure estimate for each site.
+
+Put \(r_0=m-1\), \(L=1+\lceil2r_0\log(2+t)\rceil\) and let \(J\) be a positive integer to be chosen. At each of \(L\) levels introduce \(J\) fresh independent pairs \(Z',Z''\) of uniform shifts, shared by all parents at that level. A site is a formal vector of rational coefficients of all shifts with coefficient one at \(Y\), evaluated modulo \(q\). Call the original \(t\) coordinates primary and the new ones auxiliary. Generate all formal descendants before making any choices, giving each vector and slot at a level just one mark with fresh independent randomness. The same mark is used on every visit, even from different parents. Keep one table of trials for each level, slot and formal vector, reused on every visit. Distinct formal vectors use separate randomness even if their physical sites coincide.
+
+For a parent \(y(c)\) in slot \(i\), writing \(c_\ell\) for its shift coefficients and \(Z_\ell\) for the shifts already introduced, let \(k\) count nonzero primary coefficients and \(w\) nonzero auxiliary coefficients. Stop if \(k<2r_0\). Otherwise in a fixed order split off disjoint groups of \(\lfloor k/r_0\rfloor\) primary and \(\lfloor w/r_0\rfloor\) auxiliary indices among the nonzero coefficients for each \(a\ne i\), ignoring the remainders. Denote the union for \(a\) by \(D_a\). All divisions below are first made over the rationals. The denominators are invertible modulo \(q\) by the choice of \(q\). A batch consists of \(R\) trials, using the following \(R\) values of the common difference for each fresh pair
+\[
+ n_v=-\sum_{a\ne i}\sum_{\ell\in D_a}
+      \frac{c_\ell Z_\ell}{b_a-b_i}+Z'+vZ'',\qquad 1\le v\le R .
+\]
+The child \(y(c)+(b_a-b_i)n_v\) in slot \(a\) loses the coefficients in \(D_a\). Thus \(k\) decreases by a factor at most \(1-1/(2r_0)\), and \(w\) becomes at most \(w-\lfloor w/r_0\rfloor+2\), hence stays at most \(3r_0\). All paths stop by level \(L\).
+
+For each fixed parent condition on the previous levels. Within a batch the two forms for \(v\ne v'\) have determinant \(v'-v\ne0\bmod q\), so the differences are pairwise independent uniforms. For a given child slot the new coefficient of \(Z''\) distinguishes the trials, and both new coefficients are nonzero. Hence their mark draws are fresh, with separate randomness also for different slots. With independent acceptance and vector draws these are the trials proved above. Different batches at this parent are independent. We need no independence across parents.
+
+Each coefficient is inserted once and then multiplied only by members of a fixed finite list of rationals, including \(1-(b_a-b_i)/(b_{a'}-b_i)\) for \(a'\ne i\). Its numerator and denominator have size at most \((R+1)C_b^{L+1}\). Thus a polynomial \(P_0\) independent of \(J\) bounds the number of possible values per coordinate. There are at most \(F_0=(1+2LJP_0)^{3r_0}\) auxiliary vectors, by the support bound. There are at most \(P_0^t\) possibilities for the primary coefficients. The probability that any parent lacks a spanning batch is at most \(mL P_0^t F_0\,4^{-J}\). Choose \(J\) polynomial to make this below \(1/4\), possible since its logarithmic requirement is \(O_m(t\log(2P_0)+\log(2LJ))\). Fix a successful outcome, including the starts. Keep at most \(d\) spanning trials at each parent.
+
+Terminal vectors over \emph{all} starts have fewer than \(2r_0\) primary entries. The sum \(S\) of their marked label blocks has dimension at most \(dm(1+tP_0)^{2r_0}F_0\). From \emph{one} start the primary vector at any descendant is determined by the path of slots, since the primary splitting rule ignores the auxiliary indices and the trial numbers. There are at most \((m+1)^{L+2}\) such paths. Thus at most \(d^2(m+1)^{L+2}F_0\) trials are needed for a given label including all its starts. To verify \eqref{shared}, let \(v=(i,y,u)\) now denote a parent site and \(\mathcal R(v)\) its chosen spanning trials. In a trial \(a\) write \(e(a)\) for the accepted record and \(v_j(a)\) for the child site in slot \(j\ne i\). Each chosen vector is the \(i\)-th projection of a vector in \(L_{e(a)}\). Its other projections belong to \(V(v_j(a))\), since the accepted edge is in \(Q\) and meets those marked sites. Subtraction of those projections proves the inclusion
+\[
+ V(v)\ \subseteq\
+ \sum_{a\in\mathcal R(v)}
+ \left(L_{e(a)}+\sum_{j\ne i}V(v_j(a))\right).
+\]
+At a terminal site the whole span lies in \(S\). Substitution from the last level back to the starts proves \eqref{shared}, where \(\mathcal A(i,u)\) consists of the accepted records along the chosen trials from those starts. Both bounds are polynomial since \(L=O_m(\log(2+t))\).
+
+\head{One quotient for many ranks}
+For a retained edge from \(I_j\), taking the union of the lists in \eqref{shared} for its labels yields
+\(L_e\subset S+\sum_{v\in\mathcal A_e}L_v\)
+using at most \(P_1\) later records, with \(P_1\) polynomial. Indeed, the equality of the label spans before and after removal puts every component of \(L_e\) in the corresponding \(W(i,u_i)\). Put \(r=\dim S\), \(G_0=\lceil g(r+(r+1)P_1)\rceil\), where \(g\) is from \eqref{prop:sep}. Exclude ranks below \(G_0\) and those within \(G_0\) of the next interval, at most \(2G_0\) ranks. If more than \(rG_0\) ranks remain, greedily choose \(r+1\) records in descending ranks separated by \(G_0\) or more. In \(\mathcal H\) take the quotient by the sum of \emph{all} their listed later spaces. Each image lies in the image of \(S\). Hence some image is contained in the sum of the previous ones, since the dimension cannot increase \(r+1\) times. Lifting contradicts \eqref{prop:sep} with at most \(r+(r+1)P_1\) records on the right. Thus there are polynomially many retained ranks per interval. Each has mass at most \(Bh\) by \eqref{prop:bounds}. Since there are at most \(A+1\) intervals, this contradicts the retained mass \(\delta/2\) for the stipulated polynomial thresholds.
+\end{proof}
+
+\section{Changing lengths in products of sums}\label{bapp}
+Work on the root \(A\) of Proposition~\ref{transfer}, with \(H=|A|\). In this section write \(h\) for the maximum of \(\alpha_I\) and \(1/|I|\) over occupied intervals, taking \(h=0\) for no entries. Multiplying \(M\) by an integer can only shrink \(B_M(a)\). Set
+\[
+ Q=2+q+K+\xi^{-1},\qquad \Lambda=C_* Q^2
+\]
+for a sufficiently large fixed \(C_*\). All bounds called polynomial below are fixed powers of \(C_* Q\) up to fixed factors.
+
+\subsection{Choosing the exceptional scales}
+Write \(h_{i,u}=|c_{iu}|\psi_{iu}\) for the nonnegative summands of \(H_i\), indexed by labels \(u\) in slot \(i\). We also allow every summand to be multiplied by the same \([0,1]\)-valued degree-one cutoff of logarithmic complexity \(O_b(1+\Lambda)\). Let \(A^+\) enlarge \(A\) by \((10+10b_*)H\) at either end. For any nonempty set \(V\) of slots and tuple \(\tau=(u_i)_{i\in V}\), use the means
+\[
+ P_{\tau,L}^{c}(y)=\E_{n\le L}\prod_{i\in V}h_{i,u_i}(y+c_i n)
+\]
+for the original slopes \(c=b\) and for every translated list \(c_j=b_j-b_i\) with fixed \(i\in[m]\). Suppress \(c\) for the original list. An octave \(k\ge0\) consists of integer lengths in \([2^k,2^{k+1}]\cap[1,H]\). Call this set of lengths \(\mathcal O_k\) and denote the collection of slope lists by \(\mathcal S\). Write
+\[
+ \Delta_{\tau,k}(y)=\max_{c\in\mathcal S}\max_{U,W\in\mathcal O_k}|P^c_{\tau,U}(y)-P^c_{\tau,W}(y)|,
+\]
+using zero for an empty scale.
+
+\begin{lem}\label{twomarks}
+There are sets of exceptional indices with the following two properties.
+\begin{enumerate}
+\item For each tuple \(\tau\) let \(J_\tau\) be its set of exceptional indices, called marked indices. There is a common polynomial bound \(J_*\) on their cardinalities. With \(e_\tau(y)=\sum_{k\notin J_\tau}\Delta_{\tau,k}(y)\), we have
+\[
+ H^{-1}\sum_{A^+}e_\tau\lesssim e^{-\Lambda}.
+\]
+Adjacent octaves share an endpoint, so this bounds changes through any consecutive unmarked range.
+\item Suppose \(|V|\ge2\). For any integer \(L_0\ge0\) partition \(0,\ldots,L_0\) into consecutive nonempty blocks numbered from zero. On a prime cycle of size \(n_0\), take independent uniform \(x,n\). At \(x+b_i n\) draw a label using arbitrary probabilities depending on the site and slot, independently conditional on \(x,n\). A null label is allowed. Denote the tuple law by \(\nu\). Consider any measure \(\pi\) of total mass at most one on pairs \((\tau,j)\) for which \(J_\tau\) meets block \(j\). Suppose
+\begin{equation}\label{marg}
+ \pi(\tau)\le D\nu(\tau),\qquad
+ \pi(j,u_i=u)\le B\eta(j)\mu_i(u)\quad(i\in V),
+\end{equation}
+where the left sides are marginals, \(\eta\) is a subprobability and the \(\mu_i\) are any probabilities. For \(B,D\ge1\) and \(0<\gamma<1\), there is \(R_*\) polynomial in \(C_* Q+B+D+\gamma^{-1}\) such that
+\[
+ n_0\ge R_*,\quad\max_j\eta(j)\le 1/R_*
+   \quad\Longrightarrow\quad \pi(\text{all pairs})<\gamma .
+\]
+In particular the first comparison in \eqref{marg} has summed out the scale.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Put \(\varphi_{i,u}=e^{-q}h_{i,u}\). By Property~\ref{n:basic} these are positive tests of degree at most \(m-1\) and logarithmic complexity at most a polynomial \(p_0\ge2\). Let \(\delta_{\tau,k}=e^{-q|V|}\Delta_{\tau,k}\), the oscillation with the normalized tests. We first bound the number of \(k\) satisfying
+\begin{equation}\label{defmark}
+ \E_{A^+}\delta_{\tau,k}\ge e^{-\ell},
+ \qquad \ell\ge p_0 .
+\end{equation}
+For lengths \(U\le W\) in the same octave the change of a mean of a one-bounded sequence is at most \(2(W-U)/2^k\), by subtracting the common initial sum. On a mesh starting at \(2^k\) with step \(\max(1,\lfloor e^{-\ell}2^k/20\rfloor)\), including the last length, rounding the two endpoints costs at most \(e^{-\ell}/4\). For step one there is no rounding. There are \(O_b(e^{2\ell})\) choices of a list and two mesh points. Squaring the mean of the maximum and bounding the square of that maximum by a sum, we find \emph{fixed} \(c,U,W\) for which
+\[
+ \E_{y\in A^+}|P^c_{\tau,U}(\varphi;y)-P^c_{\tau,W}(\varphi;y)|^2
+ \ge c_b e^{-4\ell}
+\]
+with \(c_b>0\) depending only on the slopes. Property~\ref{n:sep} now applies simultaneously to all pairs satisfying \eqref{defmark}, with \(p=p_0+4\ell+C_b\) for a fixed sufficiently large \(C_b\).
+
+For one tuple the spaces lie in dimension at most \(md\). Set \(G_1=\lceil(2+p+md)^C\rceil\), with the exponent in \eqref{separate}. Among the indices at least \(G_1\), choose a maximal subset with pairwise distances at least \(G_1\). If it contained \(md+1\) indices, adding the corresponding spaces in decreasing order of index would strictly increase the dimension \(md+1\) times by \eqref{separate}. Thus the number of indices satisfying \eqref{defmark} is at most \(G_1+2mdG_1\le(2+\ell)^{C'}\), including the small indices.
+
+Take \(J_\tau\) to be precisely the indices satisfying \eqref{defmark} for
+\(\ell=\ell_0=\lceil C''(p_0+mq+\Lambda+2)\rceil\). Sorting all smaller positive means into \([e^{-\ell-1},e^{-\ell})\) for integers \(\ell\ge\ell_0\), we obtain
+\[
+ \E_{A^+}e_\tau=\sum_{k\notin J_\tau}\E_{A^+}\Delta_{\tau,k}
+ \le e^{mq}\sum_{\ell\ge\ell_0}(3+\ell)^{C'}e^{-\ell}
+ \lesssim e^{mq-\ell_0/2}\le e^{-\Lambda}.
+\]
+Since \(|A^+|\lesssim H\), this proves the first conclusion.
+
+For the second conclusion choose one witnessing index in each pair \((\tau,j)\), and use the spaces just obtained at \(\ell_0\). For \(s\) later records the earlier subspace is not contained in their sum once its index and all the gaps exceed a fixed polynomial in \(C_*Q+s\). Each index is at least its block number, and each positive difference of block numbers is at most the difference of the indices. Thus the separation hypothesis of Theorem~\ref{prop:main} holds with block numbers as ranks. Take the parameter \(p\) there large enough to dominate both the logarithms of the label counts (including the null label) and the polynomial scale threshold here, and increase \(C_{\rm sep}\) to cover its dependence on the number of later records. The dimension per label stays polynomial. Theorem~\ref{prop:main} applied to the slots in \(V\) now proves the second assertion uniformly in the partition.
+\end{proof}
+
+\subsection{Localization and a bound along a dyadic path}
+By a sampled point in slot \(i\) we mean \(x_a+b_i n\) with \(n\) distributed uniformly up to the length under consideration and the entry weighted by \(w_a/H\).
+For the two lengths in \eqref{trans} every sampled point belongs to \(A\). Using Property~\ref{n:basic}, multiply the summands by a common cutoff supported on \(A\) within \(A^+\) and equal to one except on at most \(2e^{-\Lambda}H\) end sites in \(A\). Interpolate linearly over \(\lfloor e^{-\Lambda}H\rfloor\) sites at each end, using exact discrete values if this is zero. Periodize on a circle of period \((100+100b_*)H\). In unit circle coordinates the Lipschitz bound is \(O_b(e^\Lambda)\). By \eqref{read} the mass of sampled points hitting the end sites in either endpoint average is \(O_b(e^{-\Lambda/2})\). The product of \(H_i\) at the sampled points has \(L^2\) norm at most \(C K^m\) by H\"older and \eqref{read}. Thus the normalized cost of the cutoff is at most \(C K^m e^{-\Lambda/4}\). Use the same symbols for the modified functions, restricted to \(A^+\) and extended by zero in spatial norm estimates. Invoke Lemma~\ref{twomarks} for the modified summands. In its product means use the periodic cutoff itself. Every point reached from \(A\) using \(b\) and a length at most \(H\) lies in \(A^+\), where this agrees with zero extension from \(A\).
+
+Put \(k_a=\lfloor\log_2 N_a\rfloor\). For a fixed integer \(l\), call a host eligible if it has an entry with \(k_a\le l\le\log_2|B_M(a)|\). Then
+\begin{equation}\label{path}
+ \sup_y \sum_{I\ni y,\ I\ {\rm eligible}}\alpha_I\lesssim M^{-1}+h .
+\end{equation}
+In one subdivision class \(\lfloor M t_I\rfloor\) the path sum is at most \(M^{-1}+h\), including its final increase. For each relevant class on a path, the range from \(\log_2 |I_a|\) to \(\log_2|B_M(a)|\) meets \([l,l+1+\log_2 C_0]\) because \(|I_a|\le C_0N_a\). The integer ranges for different classes are disjoint, proving \eqref{path}. Integrating on an interval bounds the weight of eligible hosts it contains.
+
+\subsection{An induction on the number of slots}
+For arbitrary \(N_a\le L_a\le|B_M(a)|\), give \((a,n)\), \(1\le n\le L_a\), mass \(w_a/(HL_a)\) under \(\sigma\), and put \(y_i=x_a+b_i n\). For each nonempty \(V\subseteq[m]\) give a triple \((a,n,\tau)\), called a record in this subsection, mass
+\[
+ \dd\pi_V=\prod_{i\in V}h_{i,u_i}(y_i)\dd\sigma
+\]
+for each tuple on \(V\). This is a finite positive measure. Its total mass is at most \(C K^{|V|}\), by summing the labels and using H\"older and \eqref{read}. If \(V'\subset V\), the corresponding subtuple means the restriction of \(\tau\) to \(V'\).
+
+\begin{lem}\label{avoid}
+Fix \(a_*>0\). For any nonempty \(V\subseteq[m]\), let \(0<\varepsilon<1\) with \(\varepsilon^{-1}\le Q^{a_*}\). The constant \(C_*\) may be chosen sufficiently large in terms of \(a_*\) and the fixed data. There exists a polynomial \(R_0\) such that if \(h\le R_0^{-1}\), some integer \(M\le R_0\) satisfies
+\begin{equation}\label{marked}
+ \pi_V\{J_\tau\cap [k_a,\log_2|B_M(a)|]\ne\varnothing\}\le\varepsilon
+\end{equation}
+for every allowed selection of the lengths \(L_a\). The estimate persists for every integer multiple of \(M\).
+\end{lem}
+\begin{proof}
+For a multiple the lengths are still allowed at the original subdivision and the event only shrinks. We prove the assertion for all fixed \(a_*\) by induction on \(|V|\), using tolerance \(\varepsilon'=(\varepsilon/(C K^m))^2\) in each invocation of the induction hypothesis, where \(C\) is a sufficiently large fixed constant. There are only \(m\) levels of induction, so all reciprocal tolerances remain bounded by fixed powers of \(Q\).
+
+\head{One slot}
+For \(V=\{i\}\) put \(U_l=\sum_{u:l\in J_{(u)}}h_{i,u}\), \(a_l=H^{-1}\sum_{A^+}U_l\). Then \(\sum_l a_l\le J_*K\), with at most \(e^qJ_*\) nonzero terms. Integrating the weak \((1,1)\) maximal bound up to \(\|U_l\|_\infty\le e^{2q}\) gives
+\[
+ H^{-1}\sum_{y\in A}\mathcal M U_l(y)
+ \lesssim a_l(1+2q+\log^+(1/a_l))\qquad(a_l>0),
+\]
+where \(\log^+v=\max(0,\log v)\). The sum in \(l\) is polynomial, since on restricting to weights \(s\le1\), the sum of \(s\log(1/s)\) over \(n\) weights of total \(t\) is at most \(t\log(n/t)\) by concavity. The mean of \(U_l\) on a progression is bounded by \(C\mathcal M U_l(y)\) for every \(y\in I_a\), because \(I_a\) and the sampled points fit inside an interval of size \(O(L_a)\). A union bound over \(l\), followed by averaging in \(y\) over \(I_a\), bounds the left side of \eqref{marked} by
+\[
+ \frac C H\sum_l\sum_{I\ {\rm eligible\ for}\ l}\alpha_I
+    \sum_{y\in I}\mathcal M U_l(y)
+ \lesssim (M^{-1}+h)\sum_l H^{-1}\sum_{y\in A}\mathcal M U_l(y),
+\]
+by \eqref{path}. Taking \(M\) polynomially large and \(h\) sufficiently small proves this case.
+
+
+\head{Passing to more slots}
+Fix \(i\in V\) with \(r=|V|\ge2\). Apply induction to each singleton and to \(V\setminus\{i\}\) with the indicated smaller tolerance \(\varepsilon'\). Take the product \(M_0\) of their subdivisions, and later use a multiple \(M_1\) of \(M_0\). For any lengths allowed by \(M_1\), delete records having a mark for one of these smaller tuples between \(k_a\) and \(\log_2|B_{M_0}(a)|\). We call the restrictions from single slots the singleton deletions and that from \(V\setminus\{i\}\) as the complementary deletion. The loss for a subset \(V'\) is bounded by
+\[
+ (\varepsilon')^{1/2}
+ \left(\int\prod_{j\in V'}H_j(y_j)
+   \prod_{j\in V\setminus V'}H_j(y_j)^2\dd\sigma\right)^{1/2}
+ \lesssim (\varepsilon')^{1/2}K^m .
+\]
+Indeed sum out missing labels, use Cauchy--Schwarz in \(\pi_{V'}\), then \eqref{read}. All slots have the same \(n\). Our choice of \(\varepsilon'\) makes this cost at most \(\varepsilon/10\) in total.
+
+Delete entries with \(t_{I_a}\ge R\) and records with some \(H_j(y_j)>A_0\) for \(j\in V\). By \eqref{pathmass}, the former have \(\sigma\)-mass at most \(1/R\). H\"older and \eqref{read} bound the combined cost in \(\pi_V\) by \(C(K^m/\sqrt R+K^{m+1}/A_0)\). Choose the integer \(R\) and \(A_0\ge1\) polynomially large to make it at most \(\varepsilon/10\). The remaining intervals \(B=B_{M_0}(a)\), of sizes \(S=|B|\), satisfy \(\sum_B S\le RM_0 H\). Indeed, for each fixed value of \(\lfloor M_0t_B\rfloor<RM_0\) the largest occupied intervals in that class are disjoint. Enlarge each at both ends by \((4+4b_*)S\) to \(B^*\).
+
+Here is a convenient way to control overlaps. Put \(E_*=\sum_\tau e_\tau\) over all nonempty subtuples. Then \(H^{-1}\sum_{A^+}E_*\le C e^{mq-\Lambda}\). Discard \(B\) if
+\[
+ S^{-1}\sum_{B^*}H_j^{4m}>A_1^{4m}\ \text{for some }j,\qquad
+ \text{or}\qquad S^{-1}\sum_{B^*}E_*> e^{-\Lambda/2}.
+\]
+Every \(x\) in the union of discarded \(B\)'s lies in the corresponding maximal level set since \(B^*\ni x\). By weak \((1,1)\) the union has size at most
+\(CH((K/A_1)^{4m}+e^{mq-\Lambda/2})\).
+Condition \eqref{site} and Cauchy--Schwarz against the \(L^2(\sigma)\) density \(\prod_{j\in V}H_j(y_j)\) bound the loss by \(\varepsilon/10\) for polynomial \(A_1\) and large \(C_*\). This uses only the union, even when the enlarged intervals have high multiplicity.
+
+\head{Retaining the original scale with one label}
+In one remaining \(B\) restrict to records assigned to it, replacing \(1/H\) by \(1/S\) to get \(\pi_B\). In other words it is \(H/S\) times the surviving restriction of \(\pi_V\) to \(B_{M_0}(a)=B\). It has mass at most \(A_0^m\), by \eqref{site} and the cutoff at \(A_0\). Let \(\eta_B(k)\) be the total original weight at \(k_a=k\) assigned to \(B\), divided by \(S\). It has mass at most one, with each atom at most \(Ch\), because there are boundedly many possible host sizes and hosts at each size are disjoint. Put
+\[
+ \mu_j(u)=(C A_1 S)^{-1}\sum_{B^*} h_{j,u}
+\]
+with \(C\) large enough to complete this to a probability by a null label. For a fixed \(k,u\), sum the other labels at each sampled point, at cost at most \(A_0^{m-1}\), then extend the nonnegative sum in \(n\) to the full interval of length \(L_a\) for each entry occurring with \(u_j=u\) and \(k_a=k\). By the singleton deletion, the remaining mean differs from its mean at \(S\) by at most \(e_{(u)}(x_a)\). The \(S\) sampled points are distinct in \(B^*\), so the latter mean is at most \(C A_1\mu_j(u)\). We obtain
+\[
+ \pi_B(k_a=k,u_j=u)\le C A_1 A_0^{m-1}\eta_B(k)\mu_j(u)
+               +\mathrm{error}_{j,k,u}.
+\]
+Indeed we can use the nonnegative error
+\[
+ \frac{A_0^{m-1}}S
+ \sum_{a:\, B_{M_0}(a)=B,\ k_a=k} w_a e_{(u)}(x_a).
+\]
+Summing over \(j,k,u\) costs at most \(C A_0^{m-1} e^{-\Lambda/2}\) by the bound on \(E_*\) and \eqref{site}.
+
+
+\head{Summing out the scale for the whole tuple}
+Fix \(\tau\), keep entries that occur with it and drop restrictions on \(n\) by positivity. We must bound \(S^{-1}\sum_a w_a P_{\tau,L_a}(x_a)\) over these entries. Group their indices \(\lfloor\log_2 L_a\rfloor\) by the individual marks in \(J_\tau\) and the intervening runs of unmarked indices. In each nonempty run take the least occurring length \(U\), at cost \(e_\tau(x_a)\) per mean. In a marked octave use its upper endpoint clipped at \(S\), losing a factor at most two by positivity. Thus at most \(2J_*+1\) representative lengths occur. For each representative sum over all \(x\in B\) using \eqref{site}.
+
+Set \(y=x+b_i n\) and let \(B^0\) enlarge \(B\) by \(b_*S\) on each side. For \(\tau'\) omitting slot \(i\), write \(c_j=b_j-b_i\). Positivity gives
+\[
+ \frac1S\sum_{x\in B}P_{\tau,U}(x)
+ \le \frac1S\sum_{y\in B^0}h_{i,u_i}(y)P^c_{\tau',U}(y).
+\]
+Each \(U\) has a witnessing entry with \(N_a\le U\). By the complementary deletion there is no mark of \(\tau'\) from \(\lfloor\log_2 U\rfloor\) through \(\log_2 S\). The lists are independent of the starting site, so we can replace \(U\) by \(S\) on the right, at cost at most \(e^q S^{-1}\sum_{B^0}e_{\tau'}\). This is why a separate estimate for the complementary tuple is needed.
+
+All sampled points now lie in \(B^*\), since \(y\in B^0\) and \(|b_j-b_i|S\le2b_*S\). Using the prime bound in Section~\ref{apos}, embed it injectively in a prime cycle of order \(n_0\) comparable to \(S\) and larger than \(|B^*|\), and copy the nonnegative summands there, using zero elsewhere. Write \(h^*_{j,u}\) for the copies and \(H_j^*=\sum_u h^*_{j,u}\). Extend the sum in \((y,n)\) to the cycle square and put \(x=y-b_i n\). The normalization costs \((n_0/S)^2\), a fixed factor. Thus with \(D_0\le C(1+J_*)\),
+\[
+ \pi_B(\tau)\le D_0 \E_{x,n}\prod_{j\in V}h^*_{j,u_j}(x+b_j n)
+                     +\mathrm{error}_\tau .
+\]
+The errors sum to at most \(C(1+J_*)e^{2q-\Lambda/2}\), since a complementary tuple is used with at most \(e^q\) choices in slot \(i\).
+
+At each site use label probabilities \(h^*_{j,u}\one_{\{H_j^*\le A_2\}}/A_2\), completing by a null label, and let \(\nu\) be the resulting tuple law. The main term becomes \(D_0 A_2^r\nu(\tau)\) up to errors of total mass at most \(C D_0(1+A_1)^{m+1}/A_2\). Indeed bound a discarded indicator by \(H_j^*/A_2\), sum over labels and use H\"older with the local \(4m\) bounds, since each site is uniform on the cycle. Choose \(A_2\) polynomially large. All marginal errors combined can now be made at most \(\varepsilon/(10RM_0)\) per \(B\). To remove the errors, process each comparison in turn. When a marginal has current mass \(u\) and allowed bound \(v<u\), multiply all weights contributing to it by \(v/u\). This loses at most the original error for that comparison and preserves every bound already obtained. Summing with weights \(S/H\) costs at most \(\varepsilon/10\).
+
+
+\head{Putting the two indices in the same block}
+The two comparisons just proved involve different information. We have a bound for \(k_a\) together with a single label, and a bound for the entire tuple after summing over \(k_a\). The mark of \(\tau\) can be much larger than \(k_a\). The next subdivision allows the two indices to be placed in a common block at small cost. To use \eqref{marg}, first fix its constants \(D=D_0 A_2^r\) and \(C A_1 A_0^{m-1}\) for the two comparisons, enlarging them to at least one. Use target \(\gamma=\varepsilon/(10RM_0A_0^m)\). The resulting \(R_*\) is independent of \(M_1\). Impose \(h\le1/R_*\). Each \(S\ge1/h\) by the size condition on occupied hosts, so \(n_0\ge R_*\).
+
+Take an integer \(D_1\ge2R_*\) of polynomial size and require \(Ch\le1/D_1\) in the estimate on \(\eta_B(k)\). Partition the indices from zero through \(\log_2 S\) in order, ending each block as soon as its \(\eta_B\)-mass reaches \(1/D_1\), and keeping the final remainder. There are at most \(D_1+1\) blocks, each of mass at most \(2/D_1\).
+
+Keep the event in \eqref{marked} for \(M_1\), choosing one witnessing mark \(l\). If \(l\) and \(k_a\) lie in different blocks, the first index \(l_0\) after some block boundary satisfies
+\[
+ k_a<l_0\le l\le\log_2|B_{M_1}(a)|.
+\]
+For each boundary, integrating \eqref{path} over \(B\) at \(M_1\) bounds the weight of such entries by \(C S(1/M_1+h)\). The bound \(A_0^m\) for the sum over labels at each surviving pair \((a,n)\) thus bounds the total cost over all intervals, in the original normalization, by
+\(C RM_0D_1 A_0^m(1/M_1+h)\).
+Choose \(M_1\) a sufficiently large polynomial multiple of \(M_0\) and reduce the threshold on \(h\) to make this at most \(\varepsilon/10\).
+
+Define a measure on the tuple and the common block number by adding the surviving masses of \(\pi_B/A_0^m\) with those data. Its total mass is at most one. Summing the single-label bound over the indices of the block gives \eqref{marg} with \(\eta\) the block masses of \(\eta_B\). The tuple bound persists under deletion. By the second part of Lemma~\ref{twomarks} the mass is below \(\gamma\). Restoring the factors \(A_0^m S/H\) and summing costs at most \(\varepsilon/10\). The six losses, each at most \(\varepsilon/10\), bound the mass of the event in \eqref{marked}. The chosen \(M_1\) depends only on the numerical bounds, so the estimate is simultaneous in the lengths. All choices are polynomial since the induction has at most \(m\) stages. The tolerances were fixed independently of \(C_*\), so choosing that constant large absorbs all exponentially small errors multiplied by fixed powers of \(C_*Q\).
+
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{transfer}]
+Apply Lemma~\ref{avoid} with \(V=[m]\) in \eqref{marked} with tolerance \(\xi/10\). The expansion of each average of \(W\) is a sum of the means \(P_{\tau,L}\) with constant signs \(\prod_i\operatorname{sgn}(c_{i,u_i})\), taking the sign of zero to be zero. On tuples avoiding the marked event, the difference of the two endpoint means is at most \(e_\tau(x_a)\). The total normalized cost is at most \(C e^{mq-\Lambda}\) by the weight bound per site. For the other tuples use positivity at each endpoint and apply \eqref{marked} twice, once at lengths \(N_a\) and once at \(L_a\), with the same subdivision. Adding the cutoff error gives
+\[
+ C K^m e^{-\Lambda/4}+C e^{mq-\Lambda}+2\xi/10\le\xi .
+\]
+All polynomial bounds can be absorbed in \(R\) of Proposition~\ref{transfer} by fixing \(C_*\) first and then increasing the exponent in \(R\).
+\end{proof}
+
+\section{Uniformity on the shortest intervals}\label{uniform}
+The bound on the total length of the hosts has two consequences. First, one input of small uniformity on short intervals controls an average with a length selected separately at each center. Second, this estimate allows a decomposition of the signed adjoint on these same intervals.
+
+On the dyadic root \(P\) of size \(H\), suppose \(E\subseteq P\) has one length \(N_x\ge L\) per center with an assigned dyadic host in which it is admissible, \(1\le L\le H\). Call the intervals \(Q\) of least dyadic size \(\ell\ge L\) the tiles. They partition \(P\). The inputs \(v_j\) are functions on \(P\). We use the uniformity norm of Definition~\ref{unorm}.
+
+\head{Elementary facts about the norm}
+To compute \(\|a\|_{U^m(Q)}\), divide the cyclic norm of the zero extension by that of \(\one_Q\) on any cycle of size greater than \(2^{m+1}\ell\). Indeed all cubes in the tile lift by taking the increments from the base vertex, with no wraparound. For the triangle inequality, replace the cube vertices by \(\sum_j z_j^{\omega_j}\) with \(2m\) independent uniform variables \(z_j^0,z_j^1\), which has the same joint law. Indeed the base point \(\sum_jz_j^0\) and all increments \(z_j^1-z_j^0\) are independent uniforms. Allow a separate function at every vertex. Averaging first in \(z_i^0,z_i^1\), then applying Cauchy--Schwarz in all other variables, bounds the absolute form by the geometric mean of the forms obtained by duplicating either face perpendicular to direction \(i\). After all directions this is the product of the individual \(U^m\) norms. Expanding a sum at each vertex proves the triangle inequality, including for the normalized restriction.
+
+For \(G=\Z/q\Z\), write \(e(t)=\exp(2\pi\mathrm i t)\) and \(\widehat a(\zeta)=\E_{y\in G}a(y)e(-\zeta y/q)\), \(\zeta\in G\). Orthogonality of the characters \(y\mapsto e(\zeta y/q)\) gives Fourier inversion and Parseval's identity \(\sum_\zeta|\widehat a(\zeta)|^2=\E_G|a|^2\). In particular
+\[
+ \|a\|_{U^2(G)}^4
+ =\E_{h\in G}|\E_{y\in G}a(y+h)\overline{a(y)}|^2
+ =\sum_{\zeta\in G}|\widehat a(\zeta)|^4.
+\]
+For \(q\asymp\ell\) as above, \(\|\one_Q\|_{U^2(G)}\ge\ell/q\). Applying the identity to a zero extension and bounding the sum by \(\|\widehat a\|_\infty^2\|a\|_{2,G}^2\) proves Property~\ref{n:inv} for \(l=2\), since characters belong to the degree-one family.
+
+\begin{prop}\label{local}
+For one-bounded complex inputs and any slot \(i\),
+\[
+ H^{-1}\sum_{x\in E}|A_{N_x}(v,x)|
+ \le C\left(\max_Q\|v_i\|_{U^m(Q)}\right)^c
+\]
+with \(c>0\) depending only on \(b=(b_j)_j,C_0\). The same assertion holds in any dyadic subinterval of size at least \(\ell\) for the centers whose hosts it contains.
+\end{prop}
+\begin{proof}
+Put \(\kappa=\max_Q\|v_i\|_{U^m(Q)}\). First, on a dyadic interval \(I\) of size at least \(\ell\), for a fixed \(N\ge L\), we have for \(0<\theta<1/2\)
+\begin{equation}\label{fixed}
+ \sum_{x\in I:\,x+b_jN\in I\ \forall j}|A_N(v,x)|
+ \lesssim(\theta+\theta^{-1}\kappa)|I|.
+\end{equation}
+At each of the indicated centers choose a scalar of modulus one that turns the average into its absolute value upon multiplication, taking the scalar zero elsewhere. Split the centers into tiles and \([N]\) into consecutive blocks of length \(\ell\) with a possibly shorter final block. On a pair of blocks put \(x=x_0+s,\ n=n_0+t\) with \(0\le s<\ell,\ 0\le t<U\le\ell\). Translate the functions to leave the forms \(s,s+b_jt\) and the time cutoff \(\one_{[0,U)}(t)\). Work on a prime cycle of size \(q\) between two sufficiently large constant multiples of \(\ell\), by the prime bound in Section~\ref{apos}. In each input include the whole translated tiles meeting its range, extending by zero. There are \(O_b(1)\) of them, with disjoint images for this choice of \(q\). The tested function has cyclic norm at most \(C\kappa\) by the triangle inequality and the normalization just described.
+
+Average the time cutoff over the shifts \(0,\ldots,d-1\) with \(d=\max(1,\lfloor\theta\ell\rfloor)\). The counting \(\ell^1\) error is at most \(2\theta\ell\) and is zero for \(d=1\). By Parseval and Cauchy--Schwarz the Fourier coefficients of the smoothed cutoff have absolute sum at most
+\(\sqrt{U/q}\sqrt{q/d}\lesssim\theta^{-1}\), using probability normalization. Absorb each character in \(t\) into the center and a slot \(j\ne i\) via \(t=b_j^{-1}((s+b_j t)-s)\) in the cycle.
+
+For clarity, set \(b_0=0\). To remove the factor of \(s+b_j t\), \(j\ne i\), average translations of \((s,t)\) by \(u(-b_j,1)\), which fix it. Cauchy--Schwarz and expansion in two copies of \(u\) replace each remaining factor \(F(s+b_k t)\) by its difference
+\(F(s+b_k t+(b_k-b_j)h)\overline{F(s+b_k t)}\) for a new uniform \(h\). Include all previous \(h\)'s in the next Cauchy--Schwarz. After \(m\) steps the increments in slot \(i\) are independent uniform elements since every \(b_i-b_j\) is invertible. This bounds the original absolute mean by the cyclic \(U^m\) norm in that slot. Returning to counting measure costs \(q^2\lesssim\ell^2\), and the cutoff error costs at most \(2\theta\ell^2\). There are \(|I|/\ell\) center blocks and at most \(3N/\ell\) time blocks. Dividing by \(N\) proves \eqref{fixed}.
+
+For real inputs apply Proposition~\ref{move} with \(0<\eta<1/2\) and unit weights. In each final host \(I\) the lengths lie in \([|I|/C_0,|I|]\) and remain at least \(L\). Split this range into \(O_{C_0}(\eta^{-1})\) intervals of ratio \(1+\eta\) and round down to the least occupied length in each. This preserves containment and costs at most \(2\eta\) per entry. Applying \eqref{fixed} to each length gives
+\[
+ H^{-1}\sum_{x\in E}|A_{N_x}(v,x)|
+ \le 3\eta+C\eta^{-1}(2+\eta^{-1})^C(\theta+\theta^{-1}\kappa).
+\]
+Take \(\theta=\sqrt\kappa\), \(\eta=\kappa^{1/(2C+4)}/4\) for \(0<\kappa<1/4\), using the trivial estimate above this range and a limit at zero. Real and imaginary parts have norm at most that of the input by conjugation and the triangle inequality. Expand by multilinearity. Restricting the root proves the local assertion.
+\end{proof}
+
+\begin{cor}[Decomposition on the original intervals]\label{acprop}
+Assume \(|E|\ge\tau H\) with \(0<\tau\le1\). For two fixed lists \(f_j,g_j:P\to\C\), \(j\ne i\), and center coefficients \(\chi:E\to\C\), all one-bounded, define \(G_i\) by the identity for arbitrary \(a\)
+\[
+ \sum_{y\in P}a(y)G_i(y)=
+ \sum_{x\in E}\chi(x)\big[A_{N_x}(f[i:a],x)-A_{N_x}(g[i:a],x)\big],
+\]
+where \([i:a]\) inserts \(a\) in position \(i\). This defines the signed adjoint uniquely by testing point masses. For each \(0<\delta<1\) there is a decomposition
+\begin{equation}\label{ac}
+ G_i=\sum_{Q,\nu}\lambda_{Q,\nu}\one_Q\psi_{Q,\nu}+u,\qquad
+ \sum_P|u|\le\delta |E|/2,\qquad
+ \sup_Q\sum_\nu|\lambda_{Q,\nu}|\le B .
+\end{equation}
+Here the sum is finite. The bound \(B\) and a common complexity bound for the one-bounded complex nilsequences \(\psi_{Q,\nu}\) of degree at most \(m-1\) depend only on \(b,C_0,\delta,\tau\). In particular \(\sum_{Q\subseteq J,\nu}|Q|\,|\lambda_{Q,\nu}|\le B|J|\) for every dyadic \(J\).
+\end{cor}
+\begin{proof}
+By Property~\ref{n:inv}, taking \(\mathcal F_\kappa=\NilC_{m-1}(p(m,\kappa))\) and \(\beta=\beta(m,\kappa)>0\), for a one-bounded \(a\) we have
+\[
+ \|a\|_{U^m(Q)}>\kappa\ \Longrightarrow\
+ \sup_{\psi\in\mathcal F_\kappa}|\E_Q a\psi|\ge\beta .
+\]
+Choose \(\kappa\) with \(2C\kappa^c\le\delta\tau/8\) in Proposition~\ref{local}. Put \(W(a)=\sum_Q|Q|\sup_{\psi\in\mathcal F_\kappa}|\E_Q a\psi|\). For one-bounded \(a\) let \(D\) be the union of the tiles where \(\|a\|_{U^m(Q)}>\kappa\). Replace \(a\) by zero on \(D\). Then \(|D|\le W(a)/\beta\). Proposition~\ref{local} handles the modified input in both terms. The error is at most \(C\sqrt{H|D|}\) by \eqref{read} with \(t=1,s=2\) on the single root. By the arithmetic--geometric mean inequality and homogeneity,
+\[
+ \Big|\sum_P aG_i\Big|\le (\delta |E|/4)\|a\|_\infty+B W(a)
+\]
+for all \(a\), since \(C\sqrt{H|D|}\le\delta|E|/8+C'|D|/(\delta\tau)\) for a suitable \(C'\). In particular \(B\) can be chosen independently of the number of tiles.
+
+Let \(\mathcal K\) be the closure in \(\C^P\) of the finite sums on the right of \eqref{ac} with coefficient bound \(B\) and tests in \(\mathcal F_\kappa\), omitting \(u\). This set is compact by boundedness and convex because the lists can be concatenated. The supremum of \(\Re\sum_P av\) over \(v\in\mathcal K\) is \(B W(a)\). On each tile one may choose a test arbitrarily close to the supremum and its coefficient with the maximizing phase. Adding the closed counting \(\ell^1\) ball of radius \(\delta|E|/4\) increases the supremum by precisely \((\delta|E|/4)\|a\|_\infty\). Every real linear functional is of this form. Separation of a point from a compact convex set places \(G_i\) in the sum of these two sets. Approximating the element of \(\mathcal K\) to within \(\delta|E|/4\) in counting \(\ell^1\) proves \eqref{ac}.
+\end{proof}
+
+\appendix
+\section{Positive comparison in degree one}\label{base}
+\begin{lem}\label{basecase}
+Under the hypotheses of Proposition~\ref{ad:comparison} for \(d=1\), the conclusion \eqref{ad:conclusion} holds.
+\end{lem}
+The proof uses local refinement as in \cite[Appendix C]{AP}. The rank increment at each refinement must be additive, and the truncation height of \(g\) must be chosen before the testing accuracy. We first prove the local translation estimate we need, following the approach in \cite{SS}. The only nilsequence property used in this appendix is the torus assertion of Property~\ref{n:basic}.
+
+\subsection{Local almost-periodicity}
+Use counting convolution \((F*H)(x)=\sum_{y\in G}F(y)H(x-y)\) on the cyclic group \(G\) of order \(N\), and let \(m_S=\one_S/|S|\) denote the uniform probability on any nonempty \(S\). For a set \(\Omega\) of \(D\ge1\) characters of \(G\) and width \(0<\omega\le1\), put
+\[
+ B=B(\Omega,\omega)=\{x:|1-\chi(x)|\le\omega\ \ (\chi\in\Omega)\},
+ \qquad B_t=B(\Omega,t\omega).
+\]
+Here characters are the functions \(x\mapsto e(kx/N)\), \(e(u)=\exp(2\pi\mathrm i u)\). Call \(D\) the rank of this Bohr set, and \(\omega\) its width. For sets \(A,B\), the sum \(A+B\) and difference \(A-B\) consist of all sums and differences of one element of each. We allow dilated widths up to two. Coordinatewise triangle inequalities give \(B_s+B_t\subset B_{s+t}\). Partitioning the circle in arcs of length at most \(\omega\) in radians and taking differences in a largest cell gives \(|B|\ge(\omega/10)^D N\). Covering the allowed arcs for \(B_2\) by \(O(1)\) such arcs per coordinate gives \(|B_2|\le C^D|B|\).
+
+Call \(B\) regular if \(\big||B_{1+t}|/|B|-1\big|\le C D|t|\) for \(|t|\le1/(CD)\), with a sufficiently large absolute \(C\). There is a regular dilate between \(B_{a/2}\) and \(B_a\), \(0<a\le1\). Indeed \(\log|B_{\exp s}|\) is increasing with total increase \(O(D)\) on \([\log(a/4),\log(2a)]\). Place a mass equal to each jump at its location, obtaining a measure \(\nu\) of total mass \(O(D)\). Intervals \(J\) on which \(\nu(J)>K D |J|\), where \(|J|\) here denotes real length, cover a set of length \(O(1/K)\). Indeed the disjoint selection argument in Lemma~\ref{reads} applies first to finite families of such intervals, and then to compact subsets of their union after slight enlargement. For large absolute \(K\) this leaves some \(s\in[\log(a/2),\log a]\) with all local difference quotients \(O(D)\). Exponentiating for small increments proves regularity. For regular \(B\), put \(\tau_D=c/D\), with absolute \(c\) small, and \(B^+=B_{1+\tau_D}\). Then \(|B^+|\le2|B|\), and translating \(m_B\) by \(B_{\tau_D t}\) costs \(O(t)\) in total variation for \(0<t<1\), since both supports lie in \(B_{1+\tau_D t}\) and contain \(B_{1-\tau_D t}\). Here total variation distance on a finite group is half the sum of absolute differences of the point masses.
+
+\begin{lem}\label{localap}
+Suppose \(S,S'\) are regular of rank \(D\), with widths denoted by \(\omega(S),\omega(S')\). Let \(A_1\subset S,\ A_2\subset s_0+S'\) have relative densities at least \(e^{-q}\), \(q\ge1\), where \(s_0\in G\), and let \(K\subset G\) satisfy \(|K|\le2|S|\). For \(0<\alpha<1/2\) there is a regular \(C\subset S'\) such that for independent uniform \(a_i\in A_i\), translating \(a_1-a_2\) by any \(t\in C-C\) changes its probability of belonging to \(K\) by at most \(\alpha\). Moreover
+\[
+ \operatorname{rank} C\le D+(2+q+\alpha^{-1})^{O(1)},\qquad
+ \log(\omega(S')/\omega(C))\le(2+D+q+\alpha^{-1})^{O(1)} .
+\]
+\end{lem}
+\begin{proof}
+Let \(F=m_{A_2}*\one_K\) and use counting norms, \(\|u\|_p=(\sum_x|u(x)|^p)^{1/p}\). Take an even \(p_0\asymp 2+q\) so \((|K|/|A_1|)^{1/p_0}\le2\). Put \(l=\lceil 10(2+q+\log(1/\alpha))\rceil\) and \(\epsilon=\alpha/(100l)\). For \(k=\lceil C_1p_0^2/\epsilon^2\rceil\), at least half the tuples in \(A_2^k\) have
+\[
+ \left\|k^{-1}\sum_{i=1}^k\one_K(\cdot-a_i)-F\right\|_{p_0}
+ \le\epsilon |K|^{1/p_0}.
+\]
+Here the \(a_i\)'s in the sample are independent draws from \(A_2\). Indeed in the centered moment expansion only index patterns with every index repeated survive. There are at most \(p_0^{p_0+1}k^{p_0/2}\) such tuples. Each product has expected absolute value at most \(2F(x)\) at \(x\), by keeping one factor. Sum in \(x\) and apply Markov. The empty \(K\) case is immediate.
+
+Take \(B\) a regular dilate of \(S'\) by a factor comparable to \(1/D\) small enough that \(|A_2+B|\le2|S'|\). Translate each good tuple diagonally by \(b\in B\). Counting the resulting tuples in \((A_2+B)^k\) produces one tuple with a set \(X\subset B\) of such translations satisfying \(|X|/|B|\ge (2e^q)^{-k}/2\). Comparing two empirical means shows that translating \(F\) by any element of \(X-X\) costs at most \(2\epsilon |K|^{1/p_0}\) in \(\ell^{p_0}\). Thus replacing \(F\) by \(F*(m_X*m_{-X})^{*l}\), where the superscript \(*l\) means \(l\)-fold convolution, changes its average over any translate of \(A_1\) by at most \(4l\epsilon\) by H\"older.
+
+In this appendix the Fourier transform uses counting measure, so write \(\widehat u(\chi)=\sum_x u(x)\overline{\chi(x)}\). We find \(C\subset B\) with \(|1-\chi(t)|\le\alpha e^{-q}/20\) on \(C-C\) whenever \(|\widehat m_X(\chi)|\ge1/2\). Put \(L=\lceil 100\log(2|B|/|X|)\rceil\), \(\rho=2^{-2L}\). Choose a maximal list of these characters such that each product with exponents in \(\{0,\pm1\}\) not all zero has \(|\widehat m_B|<\rho\). Its length is less than \(L\). Otherwise rotate the first \(L\) characters by scalars \(z_j\) of modulus one so that \(\E_X\Re(z_j\chi_j)\ge1/2\). The product of \(1+\Re(z_j\chi_j)/4\) has \(B\)-mean at most \(1+\rho(5/4)^L\) by expansion. Its \(X\)-mean is at least \(\exp(L/16)\) by Jensen and \(\log(1+t)\ge t-t^2\) for \(|t|\le1/4\). Positivity contradicts the choice of \(L\).
+
+Each required character is consequently a product of at most \(L\) listed characters or inverses and one with \(|\widehat m_B|\ge\rho\). The latter varies by at most \(O(s/\rho)\) on \(B_{\tau_D s}\) by the translation bound. Adjoin the list to the frequencies of \(B\) and take a regular width comparable to
+\(c\,\omega(B)\rho\alpha e^{-q}/(D(L+1))\)
+with small enough \(c\). This proves the asserted character estimate and both size bounds, since \(L\lesssim1+k(q+1)\).
+
+For the smoothed average, Fourier inversion bounds the change on \(C-C\) by
+\[
+ (\alpha e^{-q}/20+2\cdot 4^{-l})
+ \,\frac1N\sum_\chi |\widehat m_{A_1}(\chi)\widehat{\one_K}(\chi)|
+ \le(\alpha e^{-q}/20+2\cdot4^{-l})\sqrt{|K|/|A_1|}.
+\]
+We used \(|\widehat m_{A_2}|\le1\), the multiplier \(|\widehat m_X|^{2l}\), and Parseval. Adding the two smoothing errors proves the lemma.
+\end{proof}
+
+
+\subsection{The stopping estimate}
+\begin{proof}[Proof of Lemma~\ref{basecase}]
+In the notation of the comparison, put \(V=2+p+\epsilon^{-1}+\beta^{-1}\). We show for arbitrary \([0,1]\)-valued \(H_1,H_2\) that
+\begin{equation}\label{d1}
+ \E_{x,y} H_1(x)H_2(y)(f-(1+\epsilon)g)(x+y)\le e^{-4p}.
+\end{equation}
+To see why \eqref{d1} suffices, recall that the positive degree-zero tests are constants in \([0,1]\). If more than an \(e^{-p}\) fraction of shifts violated the degree-one conclusion, the constant one would witness every violation. With \(U\) the violating set, \(H_1=e^{-p}J\), \(H_2(y)=\one_U(-y)\), the left side would exceed \(e^{-3p}\).
+
+Truncate \(g_0=\min(g,e^b)\), \(b\ge2p\), and put \(a=f-(1+\epsilon)g_0\), \(G_1=g-g_0\). This increases the integral. We have \(a\le e^p\), \(|a|\le3e^b\). On a pair of cells \(x_B+B,y_B+B\), \(B\) regular, let the two weights be supported on these cells, respectively, and extend them by zero. Here a cell is a translate of the indicated Bohr set, called its shape. Write \(I_B\) for the left side of \eqref{d1} with \(a\) and with independent uniform samples on the cells. Denote the respective means of the weights by \(u,v\). Put
+\[
+ \theta=1/4,\quad\Phi_B=(uv)^\theta,\qquad
+ \Lambda_B=\delta_{x_B+y_B}*m_{B^+}*m_{B^+}.
+\]
+Here \(\delta_z\) is the unit point mass at \(z\). We use convolution also for measures, identifying a measure with the function of its point masses. The concavity of \(\Phi_B\) will pay for refinements. The measure \(\Lambda_B\) controls how often the sum can visit a large value of \(g\).
+
+For a sufficiently small absolute \(c_1>0\), set
+\[
+ \gamma=c_1\epsilon^2,\qquad \eta=\gamma e^{-10p},\qquad
+ \kappa=(\eta e^{-p}/100)^{1/(1-\theta)} .
+\]
+We construct child pairs indexed by \(\nu\), with coefficients \(b_\nu\ge0\), and a nonnegative measure \(\sigma_B\) of sums at which the recursion stops, satisfying
+\begin{align}
+ I_B&\le\sum_\nu b_\nu I_\nu+\eta\Phi_B+2\int G_1\dd\sigma_B,\label{stepI}\\
+ \sum_\nu b_\nu\Phi_\nu&\le(1-\gamma)\Phi_B,\label{stepP}\\
+ \sigma_B+\sum_\nu b_\nu\Lambda_\nu&\le(32/\kappa)\Lambda_B.\label{stepL}
+\end{align}
+A child is another pair of translates of one regular set with a weight between zero and one on each. Its \(I_\nu,\Phi_\nu,\Lambda_\nu\) use the same definitions, keeping \(a\) fixed. Random choices of a child below mean that we sum over all outcomes with their probabilities as coefficients, multiplied by any factor specified there. Inequality \eqref{stepL} compares the masses of every individual point. Start from \(B=G\) using the trivial character and width one. After \(R=\lceil12p/\gamma\rceil\) rounds the total weighted potential is at most \((1-\gamma)^R\), using products of the coefficients along each path. The weighted sum of all stopping measures is bounded by \(B_0 m_G\), \(B_0=(R+1)(32/\kappa)^R\), by \eqref{stepL}. Since \(I_B\le e^p\Phi_B\), summation gives
+\[
+ I_G\le e^p(1-\gamma)^R+\eta/\gamma+
+       2B_0\exp((1+\beta)p-\beta b),
+\]
+using \(\E G_1\le e^{-\beta b}\E g^{1+\beta}\). Hence \eqref{d1} follows on fixing
+\(b=2p+\beta^{-1}(\log(2B_0)+(1+\beta)p+10p)\), polynomial in \(V\). This choice precedes all decisions on cell widths.
+
+\head{Allowed refinements}
+Fix large absolute \(K\) with \(\theta K^{1-\theta}>2\) and small \(c_0>0\) with \((c_0K)^\theta\le1/2\). Put
+\[
+ M=(c_0\kappa)^{-1},\quad \delta=\epsilon/20,\quad
+ c_2=\delta^2/1000,\quad R_0=\lceil32/\delta^2\rceil .
+\]
+Choose an integer \(j\) polynomially large in \(V\) and then \(\zeta>0\) with polynomial \(\log(1/\zeta)\) so that, with \(q_*=2R_0j\),
+\[
+ 100e^b(M+1)2^{-2j}\le\eta/100,\qquad
+ ((1+c_2/2)/(1+c_2))^{2j}\le c_2/1000,
+\]
+\[
+ e^b\kappa^{-2\theta}\zeta\le c_3\eta,\qquad
+ M^{2q_*}\zeta\le c_3 c_2
+\]
+for sufficiently small absolute \(c_3>0\). These choices exist by taking logarithms. At rank \(D\) a \emph{permitted shape} is any regular \(C\subset B_{\tau_D\zeta/100}\) with \(C^+\subset B_{\tau_D\zeta/50}\) and
+\[
+ \operatorname{rank}C\le D+V^{C_4},\qquad
+ \log(\omega(B)/\omega(C))\le(V+D)^{C_5}.
+\]
+The fixed exponents are taken large enough to include the shapes constructed below. When choosing a small dilate of a regular rank \(d\) set we use a regular factor in \([\tau_d\zeta/1000,\tau_d\zeta/500]\).
+
+\head{Removing concentrations}
+Whenever \(\min(u,v)<\kappa\), discard the remainder since \(I_B\le e^puv\le\eta\Phi_B/100\). Otherwise, if \(H_1\) has mean \(u_1>Ku\) on any \(x_*+C\) of permitted shape, remove its restriction \(H_*\) there. Put \(b_C=|C|/|B|\) locally in this paragraph. The removed integral equals \(b_C\) times the integral on \(x_*+C,y_B+B\). Replace the second sample by a uniform center in \(y_B+B\) plus a uniform \(C\)-sample, restricting \(H_2\) to that child cell. This makes pairs with common shape \(C\), with coefficients \(b_C\) times the center probabilities and integral error \(O(b_C e^b\zeta)\) by regularity. The second means average at most \(v\) by zero extension. The total child potential here is at most \(b_C(u_1v)^\theta\), whereas the original potential falls by at least
+\[
+ \theta b_C(u_1/u)^{1-\theta}(u_1v)^\theta>2b_C(u_1v)^\theta
+\]
+by the tangent inequality at \(u\). Repeat on either side using current means, until stopping or all concentrations are removed. Each removal eliminates a support point. The coefficients of removals sum to at most \(\Phi_B/(2\kappa^{2\theta})\), so their total error is at most \(\eta\Phi_B/10\). With \(S_1\) the child potential already created and \(\Phi\) the remaining potential, we have \(2S_1+\Phi\le\Phi_B\).
+
+\head{Localizing the sum}
+Continue with the remaining weights, writing \(u,v\) for their new means. Take successive small regular dilates \(L\) of \(B\) and \(S\) of \(L\), using the range of factors specified above. Draw \(x_0,y_0\) independently on the original cells, \(r\) uniformly on \(L\), and \(s\) independently with law \(\nu=m_S*m_S\). Use the points
+\[
+ x=x_0+r,\qquad y=y_0-r+s .
+\]
+For fixed \(r,s\), translating the two original uniforms costs \(O(\zeta)\) in total variation. Restrict \(h_1(t)=H_1(x_0+t)\one_L(t)\), \(h_2(t)=H_2(y_0+t)\one_L(t)\). Imposing the second restriction costs another \(O(\zeta)\) since \(-r+s\) exits \(L\) with that probability. At fixed \(x_0,y_0\) the integral becomes
+\[
+ \E_{r,s} h_1(r)h_2(s-r)a(x_0+y_0+s).
+\]
+Let \(u_0,v_0\) be the means of \(h_1,h_2\) on \(L\). They are bounded by \(Ku,Kv\) by removal, and their expectations are at most \(u,v\). Hence \(\E (u_0v_0)^\theta\le\Phi\).
+
+To return to independent samples, choose a permitted \(C\subset S_{\tau_D\zeta/100}\) before drawing \(r,s\). Use centers \(x,y\) and add independent uniform \(t_1,t_2\in C\), with the localized weights restricted to the child cells. This replaces \((r,s)\) by \((r+t_1,s+t_1+t_2)\), costing \(O(\zeta)\) in total variation by regularity of \(L,S\). All these integral errors together are \(O(e^b\zeta)\le\eta\Phi/10\). With \(P_C h(z)=\E_{t\in C}h(z+t)\) the new means are \(U=P_C h_1(r)\), \(W=P_C h_2(s-r)\). Zero extension and Cauchy--Schwarz give
+\[
+ \E U\le u_0,\quad \E W\le v_0,\quad
+ \E(UW)^\theta\le(\E\sqrt U\,\E\sqrt W)^{1/2}\le(u_0v_0)^\theta .
+\]
+If \(u_0<c_0u\) or \(v_0<c_0v\), make this return using a small dilate of \(S\). These pairs together use at most \((c_0K)^\theta\Phi\le\Phi/2\) of the potential. Else both local means are at least \(c_0\kappa\).
+
+
+\head{Two alternatives for the localized convolution}
+For the remaining pairs put \(F_1=h_1/u_0,\ F_2=h_2/v_0\). Both have mean one on \(L\), support there and bound \(M\). Write \(F*_L G=|L|^{-1}F*G\) and \(R_F(t)=|L|^{-1}\sum_x F(x+t)F(x)\). We claim that either
+\[
+ \|F_1*_L F_2-1\|_{L^{2j}(\nu)}\le\delta
+ \quad\text{or}\quad
+ \|R_F\|_{L^q(\nu)}\ge 1+2c_2
+\]
+for one of \(F=F_1,F_2\) and some even \(2j\le q\le q_*\).
+
+Indeed, for \(A=F_1-\one_L\), regularity on \(S+S\) gives
+\(\one_L*_L F_2=1+O(M\zeta)\), \(R_{F_1}=1+R_A+O(M\zeta)\), by translating \(L\) and using \(\sum A=0\). For every integer \(k\ge1\),
+\[
+ \E_\nu R_A^k=|L|^{-k}\sum_{\boldsymbol t\in G^k}
+  \left(\E_{s\in S}\prod_{j'=1}^k A(s-t_{j'})\right)^2\ge0
+\]
+since \(S=-S\). Expanding the moment of \(A*_L F_2\) at \(s_1+s_2\) pairs the inner expression with the one for \(F_2\) at \(-\boldsymbol t\). Cauchy--Schwarz yields
+\(\|A*_L F_2\|_{2j}^2\le\|R_A\|_{2j}\|R_{F_2}\|_{2j}\) in these norms. If the first alternative fails and \(\|R_{F_2}\|_{2j}<2\), it follows that \(\|R_A\|_{2j}\ge\delta^2/8\). Retain just the term of order \(2j\) in the binomial expansion to get
+\[
+ \E_\nu(1+R_A)^{2R_0 j}\ge
+ \binom{2R_0 j}{2j}(\delta^2/8)^{2j}\ge4^{2j}.
+\]
+Taking roots, \(4^{1/R_0}\ge1+(\log4)\delta^2/33\). The boundary error gives the claim.
+
+\head{The first alternative}
+Put \(V_0=F_1*_L F_2\). The integral at this pair of centers equals \(u_0v_0\E_\nu a(x_0+y_0+s)V_0(s)\). Outside a set of \(\nu\)-mass \(2^{-2j}\) we have \(|V_0-1|\le2\delta\), whence
+\[
+ a(x_0+y_0+s)V_0(s)\le (1+2\delta)(f-g_0)(x_0+y_0+s),
+\]
+because \((1+\epsilon)(1-2\delta)\ge1+2\delta\). The error of imposing this everywhere is at most \(\eta/100\) in mean, by \(V_0\le M\) and the choice of \(j\).
+
+For each \(z\in G\), minorize \(\one_{z+S}\) by a test equal to one on \(z+S_{1-t}\) and zero outside \(z+S\), taking \(t=c\eta e^{-p}/D\) with sufficiently small \(c\). Explicitly use the function \(\min(1,\max(0,(1-d_z(x)/\omega(S))/t))\), where \(d_z(x)=\max_{\chi\in\Omega}|1-\chi(x-z)|\) for the frequencies \(\Omega\) of \(S\). It is a torus test by Property~\ref{n:basic}. Its Lipschitz norm is \(O(D/(t\omega(S)))\). Since \(f-g\le e^p\), regularity and the comparison hypothesis give
+\[
+ \E_{s_1\in S}(f-g)(z+s_1)\le Ne^{-P}/|S|+O(e^pDt)\le\eta/100
+\]
+when \(P\) is sufficiently large, as verified below. Average in a second \(S\)-sample. The contribution is at most \(\eta(u_0v_0)^\theta/10+2\E_\nu G_1(x_0+y_0+s)\). Add \(\delta_{x_0+y_0}*\nu\) to \(\sigma_B\) with the probability of these centers and stop on this pair.
+
+\head{The second alternative}
+Let \(S'\) be a small dilate of \(S\). Translating the second \(S\)-sample by an independent \(S'\)-sample costs \(O(M^{2q}\zeta)\) in the \(q\)-th moment. Thus for some \(s_0\in S\),
+\[
+ \E_{a_1\in S,\,a_2\in s_0+S'}R_F(a_1-a_2)^q\ge(1+c_2)^q .
+\]
+Let \(K'\) consist of those differences in \(S-(s_0+S')\) for which \(R_F\ge1+c_2/2\), so \(|K'|\le2|S|\) since \(S-S^\prime\) lies in \(S^+\). Draw \(q\) independent uniform \(z_i\) on \(L^+\). In each of the two domains keep each \(a\) independently with probability \(\prod_i(F(z_i+a)/M)\), making independent decisions even on overlaps. Averaging in the \(z_i\), the probability of keeping a pair is
+\[
+ \left(\frac{|L|}{|L^+|M^2}R_F(a_1-a_2)\right)^q
+\]
+since \(L-a_i\subset L^+\). For \(Z\) the fraction of all pairs kept, and \(Z_b\) the fraction kept with difference outside \(K'\), using the same denominator, we have
+\[
+ \E Z\ge(2M^2)^{-q},\qquad
+ \E Z_b\le ((1+c_2/2)/(1+c_2))^q\E Z\le(c_2/1000)\E Z.
+\]
+Choose an outcome with \(Z-100 Z_b/c_2\ge\E Z/2\). Each resulting set has relative density at least \((2M^2)^{-q}/2\), and the fraction of bad pairs among those kept is at most \(c_2/100\).
+
+Apply Lemma~\ref{localap} with \(\alpha=c_2/100\) and density parameter \(1+q\log(2M^2)\). Its shape \(C\subset S'\) is suitable for the return to independent cells. Even after adding the difference of two uniform \(C\)-samples, a uniform retained pair has difference in \(K'\) with probability at least \(1-c_2/50\). Consequently
+\[
+ \max_z P_C P_{-C}R_F(z)\ge (1-c_2/50)(1+c_2/2)\ge1+c_2/3.
+\]
+The expression being maximized is \(R_{P_C F}(z)\), largest at zero by Cauchy--Schwarz. The mean square of \(P_C F\) over \(L\) is at least \(1+c_2/4\), since the part supported in \((L+C)\setminus L\) costs \(O(M^2\zeta)\). Translating by \(s\in S+S\) costs the same. Thus for \(X_1=U/u_0,\ X_2=W/v_0\), at least one satisfies \(\E X_i^2\ge1+c_2/5\). Both have mean at most one and are bounded by \(K/c_0\) by removal of concentrations. For that \(X_i\), using \(2\sqrt x=1+x-(1-\sqrt x)^2\),
+\[
+ \E\sqrt{X_i}\le 1-\frac{\E(1-X_i)^2}{2(1+\sqrt{K/c_0})^2}
+ \le1-c_6c_2
+\]
+with absolute \(c_6>0\). Cauchy--Schwarz bounds the new potential by \((1-c_6c_2/2)(u_0v_0)^\theta\).
+
+The small-mean pairs which returned immediately used at most \(\Phi/2\), and the total localized potential was at most \(\Phi\). Hence the returning children cost at most \((1-c_6c_2/4)\Phi\). Combining this with \(2S_1+\Phi\le\Phi_B\) proves \eqref{stepP} for sufficiently small \(c_1\). The integral errors estimated above sum to less than \(\eta\Phi_B\) apart from the recorded tail, proving \eqref{stepI}.
+
+\head{The pointwise measure bound}
+For a removal from the first side, the averaged child law before its coefficient is \(\delta_{x_*+y_B}*m_B*m_{C^+}*m_{C^+}\). For every \(x\) in the removed weight, \(x_*-x+C^++C^+\subset B_{\tau_D}\), using the permitted small width in the parent frequencies. Hence this law is bounded by \(2\delta_{x+y_B}*m_{B^+}\). Average with the removed weight, whose mass is at least \(\kappa|C|\), and multiply by \(|C|/|B|\). All first-side removals have disjoint supports in \(x_B+B\), so summation costs at most \(4\Lambda_B/\kappa\). The second side has the same cost.
+
+For terminal pairs drop the restriction on \(x_0,y_0\). Since \(S+S\subset B_{\tau_D}\), their averaged measures are bounded by \(4\Lambda_B\). For returning pairs the child centers sum to \(x_0+y_0+s\). The chosen \(C\) depends on \(x_0,y_0\) but precedes \(s\), and \(C^+\subset S_{\tau_D}\). Thus \(\nu*m_{C^+}*m_{C^+}\le4m_{S^+}*m_{S^+}\). Now drop the restriction on the center pairs and use \(S^++S^+\subset B_{\tau_D}\) to bound their total by \(16\Lambda_B\). These bounds imply \eqref{stepL}.
+
+\head{The order of choices}
+The small dilates used on returning to independent cells satisfy both required inclusions by the range of their dilation factors. In Lemma~\ref{localap} the new frequency list contains the old one and the width can be further reduced by a fixed factor at construction, giving both this inclusion and \(C^+\subset S_{\tau_D}\) for the return. The density parameter there and \(\alpha^{-1}\) are polynomial in \(V\), independently of the old rank. Thus the rank increment is polynomial in \(V\) alone and the logarithmic loss of width is polynomial in \(V+D\), including the fixed number of small dilations. This fixes \(C_4,C_5\) in advance. Over \(R\) rounds all ranks and logarithmic inverse widths stay polynomial in \(V\). By the volume bound so does \(\log(N/|S|)\). A single \(P=V^{C_1}\) covers every torus test and error. This proves the degree-one case.
+\end{proof}
+
+\phantomsection\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{LSS}
+\bibitem[LSS]{LSS} J.~Leng, A.~Sah and M.~Sawhney, \emph{Quasipolynomial bounds on the inverse theorem for the Gowers \(U^{s+1}[N]\)-norm}, \href{https://arxiv.org/abs/2402.17994}{arXiv:2402.17994}, version 3.
+\bibitem[AP]{AP} OpenAI, \emph{Quasipolynomial bounds for arithmetic progressions}, \href{https://github.com/openai/math/tree/main/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026}{preprint of 23 September 2026}.
+\bibitem[SS]{SS} T.~Schoen and O.~Sisask, \emph{Roth's theorem for four variables and additive structures in sums of sparse sets}, Forum Math. Sigma \textbf{4} (2016), \href{https://arxiv.org/abs/1408.2568}{arXiv:1408.2568}, Lemma 4.4 and Theorem 5.4.
+\bibitem[NS]{NS} \emph{Two properties of polynomial nilsequences}, accompanying supplement, 13 December 2026. Theorems A and B.
+\end{thebibliography}
+\end{document}
+

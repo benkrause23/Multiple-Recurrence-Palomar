@@ -1,0 +1,13 @@
+/.lake
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.zip
+/external
+
+__pycache__/
+*.pyc
+.env
+!docs/ap-port/kernel-replay-vendored.log

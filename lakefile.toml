@@ -1,0 +1,44 @@
+name = "MultipleRecurrence"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["MultipleRecurrence", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# Palomar Challenge: the statement of Theorem 1.1 of `sources/Multilinear_Jumps_Standalone.tex`,
+# importing Mathlib only. Its proof is the deliberate `sorry` hole that `Solution` must fill.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# Palomar Solution: the statement of `Challenge`, word for word, proved from the development.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# The proof development. It never imports `Challenge` (whose theorem is a draft); it uses
+# byte-identical copies of the frozen definitions in `MultipleRecurrence/Defs.lean`
+# (checked by `scripts/check_mirror.py`).
+[[lean_lib]]
+name = "MultipleRecurrence"
+globs = ["MultipleRecurrence.*"]
+
+# Vendored from [AP]'s Lean library (github.com/openai/math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1,
+# Apache-2.0; see vendor/openai-math/LICENSE and NOTICE.md): the import closure of the quantitative Gowers inverse
+# theorem `OAI.Erdos3.exists_cyclicNativeInverse_positive`, ported to Lean/Mathlib v4.35.0 and to the module system.
+# The options are the upstream library's own.
+[[lean_lib]]
+name = "OAIProgressions"
+srcDir = "vendor/openai-math"
+globs = ["OAI.Combinatorics.Progressions.+"]
+leanOptions = { weak.linter.mathlibStandardSet = false, maxSynthPendingDepth = 1 }

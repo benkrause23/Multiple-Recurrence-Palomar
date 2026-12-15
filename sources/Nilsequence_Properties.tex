@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193850}
+\definecolor{teal}{HTML}{106360}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{ink}\running}
+\fancyhead[R]{\footnotesize\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\quad #1}{}}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\setlength{\parskip}{1pt plus .5pt}
+\renewcommand{\arraystretch}{1.04}
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.5ex \@plus -0.6ex \@minus -.2ex}{1.25ex \@plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.2ex \@plus -.6ex \@minus -.2ex}{.9ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\opening}[2]{\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{teal} #1\par}\vspace{6pt}
+{\LARGE\bfseries\color{ink}\msname\par}\vspace{6pt}
+{\small 13 December 2026\par}
+\end{center}
+\begin{quotation}\small\noindent\textsc{Abstract.}\enspace #2\end{quotation}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{property}{Property}
+\renewcommand{\theproperty}{N\arabic{property}}
+\numberwithin{equation}{section}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\NilC}{\mathcal C}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\av}[1]{\mathbb E_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Nils}{\mathcal N}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\msname}{Two properties of polynomial nilsequences}
+\newcommand{\running}{Polynomial nilsequences}
+\hypersetup{pdftitle={\msname},pdfsubject={Harmonic analysis and ergodic theory}}
+\begin{document}
+
+\newtheorem{claimth}{Theorem}
+\renewcommand{\theclaimth}{\Alph{claimth}}
+\opening{Supplement to Multiple Recurrence and Almost Sure Convergence}{Theorem A extracts the two fixed partitions used in positive comparison from the proof of a result on arithmetic progressions. Theorem B deduces separation of scales for products with shared labels from a factorization on rectangular boxes. The main paper uses only their statements.}
+
+\section{Conventions}\label{nilsetup}
+Throughout, \([N]=\{1,\ldots,N\}\), \(\E\) denotes a uniform mean on the indicated finite set, and \(\E_{n\le N}\) uses \(n\in[N]\). On a cyclic group we evaluate sequences at the representatives \(0,\ldots,N-1\), reducing sums in the group first. Density is cardinality divided by the size of the ambient set. A function is one-bounded if its modulus is at most one. Write \(\Lip F\) for the least Lipschitz constant of \(F\). We use the conventions of \cite[Definition A.1]{AP}.
+
+A filtered nilmanifold of degree at most \(s\) is a quotient \(G/\Gamma\) of a connected simply connected nilpotent Lie group by a discrete cocompact subgroup, with Lie algebra
+\(\g=\g_1\supseteq\cdots\supseteq\g_{s+1}=0\), continued by zero, satisfying \([\g_i,\g_j]\subseteq\g_{i+j}\). Write \(G_j=\exp\g_j\), where \(\exp\) identifies \(\g\) with \(G\) and \(\log\) is its inverse on \(G\). We use exponential coordinates, with the chosen basis orthonormal at the identity, the right-invariant Riemannian distance on \(G\) and the quotient distance. An adapted polynomial map \(a\) in \(k\) integer variables has
+\begin{equation}\label{log}
+ \log a(v)=X_0+\sum_{1\le|\alpha|\le s}v^\alpha X_\alpha,\qquad
+ X_0\in\g,\quad X_\alpha\in\g_{|\alpha|}.
+\end{equation}
+Here \(\alpha\) has nonnegative integer entries, \(|\alpha|=\sum_i\alpha_i\) and \(v^\alpha=\prod_i v_i^{\alpha_i}\). A nilsequence is \(F(a(v)\Gamma)\) with \(F\) Lipschitz. The logarithmic complexity is at most \(q\ge2\) if the dimension \(D\) is at most \(q\), the bracket constants and chosen bases for the filtration spaces have rational entries of height at most \(e^q\), and
+\[
+ l\Z^D\subseteq\log\Gamma\subseteq l^{-1}\Z^D\quad
+ (1\le l\le e^q,\ l\text{ integral}),\qquad
+ 2+\|F\|_\infty+\operatorname{Lip} F\le e^q.
+\]
+Height means the maximum absolute numerator and positive denominator in lowest terms. The orbit coefficients are unrestricted. For a complex one-bounded test require \(|F|\le1\). Let \(\Nils_s(q)\) consist of the one-variable tests with \(0\le F\le1\) and these bounds, using \([0,1]\)-valued constants for degree zero. At fixed degree, simultaneous changes of coordinates, products and passage to quotients below use the quantitative conventions of \cite[Appendix A]{AP}.
+
+The degree and number of variables are fixed. With parameter \(t\ge2\), controlled means at most \(B=\exp((2+t)^C)\), where \(C\) may increase at each of a fixed number of steps. An appreciable quantity is positive with controlled reciprocal. Dimensions and numbers of factors in products of spaces are polynomial in \(t\). The same conventions apply with \(p\) or \(v\) in place of \(t\). The symbols \(O\) and \(\lesssim\) allow a constant depending only on the fixed data, and \(\asymp\) denotes two-sided comparability.
+
+\head{Frequencies on the last layer}
+The center contains \(G_s\) by the bracket condition. The compact torus \(G_s/(G_s\cap\Gamma)\) acts by left translation. A vertical frequency \(\chi\) is a real linear functional on \(\g_s\) taking integer values on \(\log(G_s\cap\Gamma)\). A function of this frequency obeys
+\[
+ F(\exp(Z)x)=\exp(2\pi\mathrm i\chi(Z))F(x)
+ \qquad(Z\in\g_s,\ x\in G/\Gamma).
+\]
+We use \cite[Lemma A.4]{AP}. For any prescribed controlled reciprocal error a one-bounded Lipschitz function of controlled complexity is uniformly approximated by a sum of a controlled number of one-bounded functions of single frequencies, with controlled Lipschitz constants and frequency heights. Here the logarithmic complexity is polynomial in the parameter. The terms can be taken to be the vertical Fourier coefficients times scalar weights in \([0,1]\), by the Fej\'er construction there.
+
+\section{Recovery at two sites}
+\begin{claimth}[Recovery at two sites]\label{n:rec}
+For an integer \(d\ge2\) and \(v\ge2\), put \(R=(2+v)^{C_d}\) for a sufficiently large constant \(C_d\). Let \(G=\Z/N\Z\) for an odd prime \(N\ge e^R\), and suppose \(A,J:G\to\R\), \(|A|\le e^v\), \(0\le J\le e^v\). On a set of shifts of density at least \(e^{-v}\) suppose we are given tests \(T_h\in\Nils_{d-1}(v)\) such that
+\[
+ \E_y A(y)J(y+h)T_h(y)>e^{-v}.
+\]
+There is a subset of those shifts of density at least \(e^{-R}\) in \(G\), and there are two lists \(A_i,B_j\) in \(\Nils_d(R)\), each of length at most \(e^R\), fixed on that subset. Each list is a partition of unity, meaning that its terms are nonnegative and sum to one at every point. For every shift in the subset there exist \(C_{ij,h}\in\Nils_{d-2}(R)\) such that
+\begin{equation}\label{recover}
+ \begin{split}
+ S_h(y)&=\sum_{i,j}A_i(y)B_j(y+h)C_{ij,h}(y),\\
+ |\E_y A(y)J(y+h)(S_h-T_h)(y)|&\le e^{-v}.
+ \end{split}
+\end{equation}
+\end{claimth}
+
+\begin{proof}
+We identify precisely the part of \cite[proof of Proposition C.12, pp.~110--113]{AP} that we use. Its reconstruction precedes the final use of shift comparison in Lemma C.7 there. To match the notation of that proof take its parameter \(p=v+2\), multiplicative slack \(1/2\), and functions
+\[
+ f=\max(A,0),\qquad g=\tfrac23\max(-A,0).
+\]
+Then \(f-(1+1/2)g=A\). The hypotheses on the number of shifts, the size of each positive correlation and the bounds on the two weights hold with this parameter. Neither a comparison hypothesis on \(f,g\) nor the final contradiction in that proof is needed to construct the partitions.
+
+\head{The projection of the original test}
+Set \(r=d-1\). In the vertical approximation at degree \(r\) take uniform error at most \(e^{-3v}/32\) and let \(B_0\ge1\) be a common controlled bound on the number of terms. Retain as significant any mode whose absolute pairing with \(A(y)J(y+h)\) exceeds \(e^{-v}/(16B_0)\). Average the original defining function over the connected subtorus whose Lie algebra is the common kernel of the significant frequencies. Denote the resulting test by \(T'_h\). This is an average of translates, hence remains in \([0,1]\). It preserves every significant term and kills only terms with small pairing. Applying the uniform approximation both before and after projection yields
+\[
+ \left|\E_y A(y)J(y+h)(T'_h-T_h)(y)\right|
+ \le 2e^{2v}e^{-3v}/32+B_0e^{-v}/(16B_0)=e^{-v}/8.
+\]
+The span of the significant frequencies has dimension bounded by a polynomial in \(v\). Pass to a common dimension on a subset of controlled reciprocal density. In dimension zero \(T'_h\) factors through the quotient by the whole last layer, so the two lists each consist of the constant one and \(C_{11,h}=T'_h\).
+
+\head{Which observations are fixed}
+In positive dimension use the reconstruction of \cite[proof of Proposition C.12, (C.20)--(C.25)]{AP} with a basis of significant frequencies. We spell out its conclusions to track uniformity. In (C.20) the two lists of functions paired with those modes are fixed after restricting the shifts. Equation (C.21) chooses one common reference shift. The simultaneous factorization there and the kernel calculation in (C.23) apply to \(T'_h\), precisely because its frequencies belong to the span just chosen. The factors describing the observations at the two sites can then be fixed, including the alternatives for every representative of a cyclic translate. The retained subset has density at least \(B_1^{-1}\) with \(B_1\) controlled in \(v\). The coefficients of the polynomial orbits have no size restriction.
+
+In more detail, the last construction on p.~113 of \cite{AP} takes partitions of diameter at most \(\rho\) on the two spaces of fixed observations. Pulling them back yields \(A_i\) at \(y\) and \(B_j\) at \(y+h\). For a given \(h\) and pair of cells, (C.24)--(C.25) allow the second image coordinate of the reconstruction function to be evaluated at one point of the pair, with error at most \(B_2\rho\) outside a set of relative size \(O(\rho+1/N)\). Here \(B_2\) is controlled in \(v\) before choosing \(\rho\). The remaining coordinate has degree \(r-1\). Evaluating the positive reconstruction function there produces \(C_{ij,h}\), using zero for an empty pair. The two partitions sum to one, so the final displayed estimate in that proof is, after increasing \(B_2\),
+\[
+ \E_y\left|T'_h(y)-\sum_{i,j} A_i(y)B_j(y+h)C_{ij,h}(y)\right|
+ \le B_2\rho+B_2/N .
+\]
+The error here is averaged with the partition weights. It incurs no factor equal to the number of pairs.
+
+Choose \(\rho\le e^{-3v}/(8B_2)\) with polynomial \(\log(1/\rho)\), and \(N\ge8 B_2e^{3v}\). The last error after multiplication by the two weights is at most \(e^{-v}/4\). Together with the projection estimate this proves \eqref{recover}. The bounds on the logarithms of the list lengths and on all logarithmic complexities in that construction are polynomial in \(v+\log(1/\rho)\). A single \(R\) as stated covers them, the density loss and all lower bounds on \(N\).
+\end{proof}
+
+\section{The scale property}\label{cert:sec}
+
+We specify the indexing needed to compare different products. Fix an integer \(m\ge2\). Let \(\Omega_i\) be a finite set for each \(i\in[m]\). A \emph{label} is a pair \((i,u)\) with \(u\in\Omega_i\), selecting one test \(\psi_{i,u}\). For a nonempty \(V\subseteq[m]\), a tuple \(\tau=(u_i)_{i\in V}\) selects one label in each of its slots. Let \(\mathcal S\) be a fixed finite collection of integer slope vectors \(c=(c_1,\ldots,c_m)\), allowing zeros and coincidences. Define
+\[
+ P_{\tau,N}^{c}(\psi;y)=\E_{n\le N}\prod_{i\in V}\psi_{i,u_i}(y+c_i n).
+\]
+For a positive integer \(H\) the \(k\)-th scale consists of the lengths
+\(\mathcal O_k=[2^k,2^{k+1}]\cap[H]\), \(k\in\Z_{\ge0}\). Neighboring scales share an endpoint when both are nonempty.
+
+\begin{claimth}[Separation for products with common labels]\label{n:sep}
+Fix \(s,m,\mathcal S\) and take \(\psi_{i,u}\in\Nils_s(p)\), \(p\ge2\). Let \(P^+\) be an interval of size at least \(H\). A \emph{record} \(e=(\tau,k)\) is made when some \(c\in\mathcal S\) and \(U,W\in\mathcal O_k\) satisfy
+\begin{equation}\label{fixedscale}
+ \E_{y\in P^+}|P_{\tau,U}^c(\psi;y)-P_{\tau,W}^c(\psi;y)|^2\ge e^{-p}.
+\end{equation}
+For some integer \(1\le d\le (2+p)^C\), attach a copy \(E_{i,u}=\R^d\) to each label. There are linear subspaces
+\[
+ L_e\subseteq\bigoplus_{i\in V}E_{i,u_i}
+       \ \subseteq\ \bigoplus_{i=1}^m\bigoplus_{u\in\Omega_i}E_{i,u},
+\]
+where the first sum occupies just the specified coordinates. Write \(k_e=k\). For every integer \(M\ge0\) and records \(e,e_1,\ldots,e_M\),
+\begin{equation}\label{separate}
+ \left.
+ \begin{aligned}
+ k_e&\ge (2+p+M)^C,\\
+ k_{e_j}&\ge k_e+(2+p+M)^C\quad(1\le j\le M)
+ \end{aligned}\right\}
+ \quad\Longrightarrow\quad
+ L_e\not\subseteq\sum_{j=1}^M L_{e_j}.
+\end{equation}
+The empty sum is \(\{0\}\). The exponent depends only on \(s,m,\mathcal S\). In particular the coordinates of a label are fixed across all the products containing it.
+\end{claimth}
+
+
+We prove Theorem~\ref{n:sep} in three steps. A result on boxes supplies a factorization for the highest-degree part of a polynomial map. We first check uniqueness and compatibility for factorizations of the full maps. We then show that a change of the time lengths forces a definite coefficient to survive in such a factorization. Finally we compare the coefficient at two different scales in coordinates chosen once for each label.
+
+\section{Factorization and common coordinates}\label{sym:sec}
+\subsection{Coordinates and symbols}
+In the exponential coordinates of \eqref{log}, multiplication is the finite Baker--Campbell--Hausdorff polynomial, abbreviated BCH, and inversion is negation. We recall the elementary Lie group facts used here. The exponential is a global diffeomorphism, subalgebras exponentiate to connected closed subgroups and ideals to normal ones, and homomorphisms in these coordinates act by their differentials. BCH has linear term \(X+Y\) and rational combinations of brackets of length \(2,\ldots,s\). Thus all its coefficients have controlled heights. Rational linear algebra with polynomially many entries of controlled height costs a controlled factor. Indeed clear the product of the denominators, then bound minors by the factorial times a power of the largest entry. This applies to intersections, orthogonal projections and sections of surjections.
+
+
+\head{Coordinate estimates}
+We use the rational operations and metric estimates of \cite[Appendix A, Lemmas A.2--A.3 and their preliminaries]{AP}. A subspace is rational if it has a basis of rational vectors in the specified coordinates. Controlled height of a subspace means that such a basis can be chosen of controlled height. The grid inclusions in Section~\ref{nilsetup} allow representatives in a controlled coordinate ball. For rational subalgebras we can use bases adapted to their filtered subspaces, and take a sufficiently divisible integral grid in those bases as a lattice. Indeed a common multiple of the denominators of the bracket terms in BCH makes the grid closed under multiplication. Choosing a basis adapted also to the descending central series permits reduction modulo this grid successively in the central layers. A quotient by a rational central subgroup has a controlled projected lattice, by the grid inclusions and rational sections.
+
+On a controlled ball the map from logarithmic coordinates to \(G\) is Lipschitz with controlled constant, by differentiating the BCH formula for increments. Left translation by such an element has controlled Lipschitz constant since its differential in right-invariant coordinates is the adjoint action. Right translation is isometric. These estimates descend to quotient distances, defined by taking the infimum over representatives. For a rational subgroup, passing from its metric to the ambient metric costs at most the operator norm of the inclusion of Lie algebras. For a quotient by a connected rational central subgroup one can lift tangent vectors using a rational linear section, so a function constant along its fibers descends at controlled Lipschitz cost.
+
+\head{The symbol}
+Put \(\mathfrak n_j=\g_j/\g_{j+1}\) and \(\mathfrak n=\bigoplus_{j=1}^s\mathfrak n_j\). Bracket representatives and project to layer \(i+j\) to bracket elements of layers \(i,j\). This is independent of representatives by the filtration rule. The \emph{symbol} of \(g\) is the polynomial \(X\) in the BCH group of \(\mathfrak n\) with
+\[
+ \log X(v)=\sum_{1\le|\alpha|\le s}v^\alpha
+                \big((\log g)_\alpha\bmod\g_{|\alpha|+1}\big).
+\]
+Multiplication passes to symbols since any bracket involving a constant or a coefficient from a deeper layer disappears in its projected degree. Translation of \(v\) leaves the symbol unchanged for the same reason. Coordinate dilation \(v_i\mapsto h_i v_i\) multiplies each coefficient by \(h^\alpha\). These properties let us compare polynomial expressions on different subprogressions while discarding all translation parameters.
+
+Write \(A^\alpha=\prod_i A_i^{\alpha_i}\) for positive side lengths \(A_i\). A coefficient subscript \(\alpha\) always means the coefficient of \(v^\alpha\). A controlled common denominator means one controlled positive integer making all entries integral after multiplication. Their integer parts may be arbitrarily large.
+
+\begin{lem}[Factorization on a box, {\cite[Lemma B.1]{AP}}]\label{sym:main}
+Fix the degree \(s\ge1\) and number of variables \(k\). Let \(F(g(v)\Gamma)\) have logarithmic complexity at most \(p\), with \(F\) one-bounded of vertical frequency \(\chi\) on \(G_s\) of height at most \(e^p\). Suppose its mean on a box of consecutive integers with side lengths \(A_i\) has modulus at least \(e^{-p}\). For sufficiently large minimum side at controlled cost in \(p\), the symbol \(X\) of \(g\) admits a splitting
+\[
+ X=E P R,\qquad \log P(v)\in W,\qquad \chi(W_s)=0,
+\]
+where \(W=\bigoplus_j W_j\) is a graded rational Lie subalgebra of \(\mathfrak n\) of controlled height. The coefficient of \(\log E\) at \(v^\alpha\) has norm at most \(BA^{-\alpha}\), and \(\log R\) has controlled common denominator.
+\end{lem}
+
+The cited statement uses boxes with these individual side lengths. This is important for terms involving both a spatial and a time variable when their ranges differ. In this lemma a graded subalgebra has \(W_j\subseteq\mathfrak n_j\) and \([W_i,W_j]\subseteq W_{i+j}\), and \(\chi(W_s)=0\) means that the linear functional vanishes on that subspace.
+
+\subsection{Compatible factorizations}
+We need a version of the compatibility argument in \cite[Lemmas A.5--A.6]{AP} for the full maps. The bound \(B\) below is controlled in the complexity parameter \(t\ge2\).
+
+Recall that the symbol of a polynomial map keeps the coefficient at \(v^\alpha\) only modulo \(\g_{|\alpha|+1}\). To compare different factorizations we also need the full group of normalized maps \(q(0)=1\) in \(v=(v_0,v_1,v_2)\). Denote this group by \(\mathcal A\). Its Lie algebra is
+\[
+ \mathfrak a=\bigoplus_{1\le|\alpha|\le s}v^\alpha\g_{|\alpha|},
+ \qquad [v^\alpha X,v^\beta Y]=v^{\alpha+\beta}[X,Y].
+\]
+In exponential coordinates the group law is pointwise multiplication via BCH. We evaluate the maps at real arguments by their polynomial formulas whenever we rescale coordinates. At each degree it adds the current coefficients plus brackets of strictly lower degrees. A multigraded subalgebra \(U=\bigoplus_\alpha v^\alpha U_\alpha\) has \([U_\alpha,U_\beta]\subset U_{\alpha+\beta}\). Use rational ones of controlled height. For positive side lengths \(A=(A_0,A_1,A_2)\) a splitting into \(U\) is
+\begin{equation}\label{cert:split}
+ q=E\Phi R,\quad \log\Phi\in U,\quad
+ \|(\log E)_\alpha\|\le B A^{-\alpha},\quad
+ \log R\ \text{has controlled common denominator}.
+\end{equation}
+The middle coefficients are unrestricted. The slow factors \(E\) are closed under fixed products and inverses at controlled cost, by applying the automorphism \(\mathcal D_A\) that multiplies coefficients by \(A^\alpha\). So are the rational factors \(R\), by BCH.
+
+Denote by \(\tau_U(E)\) the representative of \(E\exp U\) with logarithmic coefficients perpendicular to \(U_\alpha\). Write \(E=E_*D\) with \(D\in\exp U\), successively subtracting known bracket terms and projecting onto \(U_\alpha^\perp\) and \(U_\alpha\) in each degree. This proves existence, uniqueness and polynomial dependence in log coordinates, with bounded degree and controlled coefficients by the rational minor bounds above. The operation commutes with separate dilations of the variables and with setting \(v_1=v_2=0\), and preserves slowness. We may absorb \(D\) into \(\Phi\).
+
+\begin{lem}\label{cert:compat}
+For sufficiently large minimum side at controlled cost, two splittings \(E\Phi R=E'\Phi'R'\) into the same \(U\) have \(E^{-1}E',R'R^{-1}\in\exp U\), hence equal representatives. The same holds through any fixed total degree, meaning that we discard all coefficients above it in every logarithm. Splittings into several subalgebras admit a common splitting into the intersection, with controlled bounds independent of their number.
+\end{lem}
+\begin{proof}
+If a small vector of norm at most \(BA^{-\alpha}\), \(|\alpha|\ge1\), and a vector of controlled denominator add to a rational subspace of controlled height, each lies there. Indeed the projection of the rational vector onto its orthogonal complement has controlled denominator but is too small to be nonzero. In
+\(\Phi=(E^{-1}E')\Phi'(R'R^{-1})\)
+apply this observation by degree. Every bracket at the current degree lies in \(U\) by the preceding degrees, proving the ratio assertions.
+
+For the intersection retain only constraints decreasing the current dimension, at most \(\dim\mathfrak a\) in all. Suppose we have common outside logarithms through degree \(j-1\), and extend them by zero to obtain \(E_0,R_0\). In the splitting into \(U_i\), let \(A_i,D_i\) lift the truncations of \(E_0^{-1}E_i,R_iR_0^{-1}\) by extending their logarithms by zero. By the first assertion these are in \(\exp U_i\). Replace the three factors by
+\(E_i A_i^{-1},\,A_i\Phi_iD_i,\,D_i^{-1}R_i\).
+The outside factors now agree with the common ones through degree \(j-1\).
+
+For \(|\alpha|=j\) put \(v_*=(\log(E_0^{-1}qR_0^{-1}))_\alpha\). The outside ratios start in degree \(j\), so for each \(i\), \(v_*=a_i+b_i+w_i\) with \(a_i\) slow, \(b_i\) of controlled denominator and \(w_i\in(U_i)_\alpha\). Stack rational maps \(Q_i\) with kernels \((U_i)_\alpha\) into \(Q\). The vectors \((Q_i a_i)_i,(Q_i b_i)_i\) add to \(Qv_*\). Each belongs to \(\operatorname{im}Q\) by the small-vector observation, since only polynomially many denominators are involved. Lift them by one rational section to obtain the two new outside coefficients. The remaining coefficient lies in \(\ker Q\). Degree \(j\) changes enter brackets only above that degree. Starting at \(j=1\) and repeating through \(s\) proves the claim.
+\end{proof}
+
+\subsection{Detecting a time coefficient}
+Call \(\alpha\) temporal if \(\alpha_1+\alpha_2>0\), and set
+\[
+ \mathcal V_A(E)=\max_{\alpha\ {\rm temporal}} A^\alpha\|(\log E)_\alpha\|
+\]
+with empty maximum zero. We allow a residue and a slow spatial variable in the following induction to accommodate the rational and slow factors.
+
+\begin{lem}[A time coefficient from a difference of means]\label{cert:motion}
+Let \(t\ge2\) and let \(S,T_0\) be positive integers. Take an adapted \(q\in\mathcal A\) with structural data of logarithmic complexity at most \(t\). Let \(I_0\subseteq\{0,\ldots,S-1\}\) be an interval of length at least \(e^{-t}S\). Take a period \(1\le r\le e^t\) and one-bounded functions \(F_\omega\) on \([0,1]\times G/\Gamma\), of Lipschitz bound \(e^t\), indexed by \(\omega\in(\Z/r\Z)^3\). Suppose the averages of
+\begin{equation}\label{cert:probe}
+ F_{v\bmod r}\bigl(v_0/S,q(v)\Gamma\bigr)
+\end{equation}
+on two boxes of the form \(I_0\times[1,N_1]\times[1,N_2]\), written
+\[
+ \mathcal B_b=I_0\times[1,N_{b,1}]\times[1,N_{b,2}],
+ \qquad T_0\le N_{b,i}\le2T_0,\quad b=1,2,
+\]
+have a difference of modulus at least \(e^{-t}\). If \(\min(S,T_0)\) exceeds a sufficiently large controlled threshold, then \(q\) admits a splitting \eqref{cert:split} at \(A=(S,T_0,T_0)\) into a multigraded rational subalgebra \(U\) of controlled height, with
+\begin{equation}\label{cert:visible}
+ \mathcal V_A(\tau_U(E))\ge B^{-1}
+\end{equation}
+for a controlled \(B\).
+\end{lem}
+
+\begin{proof}
+Induct on \(s\). At degree zero \(q\) is constant. The time residues in each variable differ from uniform in total variation by at most \(r/T_0\), yielding a difference at most \(8r/T_0<e^{-t}\). For the step, divide \(I_0\) into \(\lceil 100 e^{2t}\rceil\) consecutive parts of nearly equal size. On some part \(I'\) the difference remains at least \(e^{-t}\), by averaging with identical weights on the two boxes. Freeze \(v_0/S\) there, costing at most \(e^{-t}/20\) in either mean. Every residue has proportion \(r^{-3}(1+O(r/\min(|I'|,T_0)))\) in either restricted box. Thus one common residue \(\omega_0\) has conditional means differing by at least \(e^{-t}/2\). By vertical Fourier approximation in Section~\ref{nilsetup} at error \(e^{-t}/20\), a single vertical mode \(F_\chi\) retains a difference \(\rho\ge B^{-1}\). One box has conditional mean of modulus at least \(\rho/2\).
+
+Parametrize that residue by \(v=v_*+rw\). Lemma~\ref{sym:main} splits the symbol on sides comparable to \((|I'|/r,T_0/r,T_0/r)\). Translation preserves symbols. Undo the dilation by \(r\), costing a denominator \(r^s\) and a slow bound factor at most \((S/|I'|)^s\). This gives a splitting of the original symbol with middle algebra \(W\) and \(\chi(W_s)=0\). For \(\chi=0\) take the full graded algebra. Define
+\[
+ \mathfrak h_j=\{X\in\g_j:X\bmod\g_{j+1}\in W_j\},
+ \qquad V=\bigoplus_\alpha v^\alpha\mathfrak h_{|\alpha|}.
+\]
+Brackets project to graded brackets, so these are a filtration and a multigraded subalgebra respectively. Lift the outside logarithms by rational linear sections and define the middle factor by division. Multiplicativity of symbols puts this middle logarithm in \(V\), by comparing coefficients. Normalize to get \(q=E\Phi R\) with \(E=\tau_V(E)\).
+
+For \(E_0(u)=E(Su,0,0)\), \(0\le u\le1\), slowness bounds the logarithm and its derivative by \(B\). Replacing \(E(v)\) by \(E_0(v_0/S)\) costs at most \(B\mathcal V_A(E)\) in the observation. Indeed the discarded log terms have this size, and \(\Phi(v)R(v)\) cancels in the right-invariant distance. If \(B\mathcal V_A(E)>\rho/8\), then \eqref{cert:visible} already holds, increasing the controlled constant. Otherwise use this replacement.
+
+The map \(R(v)\Gamma\) is periodic with a controlled integer period \(r_1\). The polynomial \(\log(R(v)^{-1}R(v+w))\) has a common controlled denominator and every term contains some \(w_i\). Take \(r_1\) equal to the denominator times the integer defining the inner lattice grid. For residues \(\omega\bmod rr_1\) take \(\gamma_\omega=R(v_\omega)\) at any representatives. The logarithms of all \(\gamma_\omega\) have one common denominator. Write \(H_j=\exp\mathfrak h_j\). In an adapted rational basis of \(\mathfrak h_1\) a single grid lattice \(\log\Lambda=D\Z^{\dim H_1}\) lies in every \(\log(\gamma_\omega\Gamma\gamma_\omega^{-1})\). Indeed the matrices of \(\operatorname{Ad}_{\gamma_\omega^{-1}}\) on the embedded basis have a common controlled denominator by the finite exponential of \(-\operatorname{ad}\log\gamma_\omega\), where \(\operatorname{ad}X(Y)=[X,Y]\) and \(\operatorname{Ad}_z\) is the differential of conjugation by \(z\). Clear this denominator and those of BCH as in Section~\ref{sym:sec}. No product over residues is needed.
+
+Put \(\pi:H_1\to H_1/H_s\). On the quotient by \(\pi\Lambda\) use the observations
+\[
+ \overline F_\omega(u,\pi(z)\pi\Lambda)=
+ \one_{\omega\equiv\omega_0\bmod r}\,
+ F_\chi(E_0(u)z\gamma_\omega\Gamma).
+\]
+The bar distinguishes the new function. It is well-defined by the lattice inclusion and centrality of \(H_s\), whose action is killed by \(\chi\). Its Lipschitz bound is controlled by right invariance, the bounded left translation and the quotient metric estimate above. The projected filtration has degree at most \(s-1\). The earlier residue counts show that the means for \(\pi\Phi\) on the two full time boxes with spatial part \(I'\) still differ by at least \(\rho/(4r^3)\). All new data have polynomial logarithmic complexity.
+
+Let \(\overline{\mathfrak a}\) be the coefficient algebra of maps into \(H_1/H_s\) with the projected filtration. The induced map \(\Pi:V\to\overline{\mathfrak a}\), also used for the corresponding map of exponential groups, is multigraded and surjective. By induction split
+\(\Pi\Phi=\bar E\bar\Phi\bar R\) into \(\bar U\), with a visible time coefficient in \(\tau_{\bar U}(\bar E)\). Here the induction is applied with a polynomially enlarged parameter covering the new period, reciprocal bias, complexity and \(S/|I^\prime|\). Lift the outside factors to \(E',R'\in\exp V\) as before. Then \(q\) splits as \((EE')\Phi'(R'R)\) into \(U=\Pi^{-1}\bar U\) inside \(V\). Put \(C=\tau_U(EE')\). Since \(C=EE'D\) with \(D\in\exp U\),
+\[
+ \tau_V(C)=E,\qquad
+ \tau_{\bar U}\big(\Pi(\tau_V(C)^{-1}C)\big)=\tau_{\bar U}(\bar E).
+\]
+The map in the second identity is polynomial in log coordinates with controlled coefficients. It commutes with \(\mathcal D_A\) and takes time-independent maps to time-independent maps. The rescaled logarithm of \(C\) is bounded. Comparing it with the vector obtained by zeroing the temporal entries, the mean value inequality gives
+\(\mathcal V_A(\tau_{\bar U}(\bar E))\le B\mathcal V_A(C)\).
+This proves \eqref{cert:visible}. The induction has fixed depth, so the required minimum side threshold remains controlled.
+\end{proof}
+
+
+\subsection{Attaching a fixed space to each label}
+\begin{proof}[Proof of Theorem~\ref{n:sep}]
+Let \(S=|P^+|\) and let \(y_0\) be the least element of \(P^+\). For each label fix one representation \(\psi_{i,u}(n)=F_{i,u}(a_{i,u}(n)\Gamma_{i,u})\). In the three variables \(v=(v_0,v_1,v_2)\) form the product path over all lists of slopes,
+\[
+ q^{\rm raw}_{i,u}(v)=
+ \left(a_{i,u}(y_0+v_0+c_i v_1),
+       a_{i,u}(y_0+v_0+c_i v_2)\right)_{c\in\mathcal S}.
+\]
+Normalize once by writing \(q^{\rm raw}_{i,u}(0)=z\kappa\) with \(z\) a controlled representative and \(\kappa\) a lattice element. Use \(q_{i,u}=z^{-1}q^{\rm raw}_{i,u}\kappa^{-1}\), absorbing \(z\) into the defining functions by left translation. This preserves adaptedness and costs only a polynomial in \(p\) in logarithmic complexity. The dual of its coefficient algebra \(\mathfrak a\) is the coordinate space of this label. Identify it with a subspace of \(\R^d\) by adding zero coordinates, with a common \(d\le(2+p)^C\). These choices precede the choice of any tuple or length.
+
+Take a record \(e=(\tau,k)\) witnessed by \(c,U,W\), and put \(T_0=2^k\). For lengths \(a,b\) write
+\[
+ D(a,b)=\E_{y\in P^+} P_{\tau,a}^c(\psi;y)\overline{P_{\tau,b}^c(\psi;y)} .
+\]
+The square mean in \eqref{fixedscale} equals
+\[
+ [D(U,U)-D(W,U)]+[D(W,W)-D(U,W)] .
+\]
+One bracket has modulus at least \(e^{-p}/2\). Each term \(D(a,b)\) averages the same function of the product of the paths \(q_{i,u_i}\), over the box \(\{0,\ldots,S-1\}\times[a]\times[b]\). Use the defining functions on the first copies for list \(c\) and their conjugates on the second copies. Apply Lemma~\ref{cert:motion} with period one, the full spatial interval, and parameter \(t\) polynomial in \(p\). This is possible once \(k\ge(2+p)^C\), since \(S\ge H\ge2^k\).
+
+Let \(U_e\) be the resulting middle subalgebra, and define its annihilator \(L_e=U_e^\circ\), the space of linear functionals on the tuple's coefficient algebra that vanish on \(U_e\).
+Extend these functionals by zero off the tuple. For smaller \(k\) put \(L_e=0\). In degree zero no record is possible, since all products are constant.
+
+Suppose \(L_e\subseteq\sum_{j=1}^M L_{e_j}\) for records with the gaps in \eqref{separate}. For \(M=0\) this forces \(U_e\) to be the full coefficient algebra, whose representative \(\tau_{U_e}(E)\) is the identity. This contradicts \eqref{cert:visible}. Otherwise work on the union of the labels in these records, dimension at most \(m(M+1)d\). Enlarge each algebra by the full blocks of missing labels, putting their paths into the middle factor. Taking annihilators gives \(\bigcap_j U_{e_j}\subseteq U_e\). All later splittings hold at \((S,2^{k'},2^{k'})\), \(k'=\min_j k_{e_j}\), since decreasing a side relaxes the bounds. Lemma~\ref{cert:compat} splits the product into the intersection there. Project onto the labels of \(e\), then normalize the resulting slow factor transversely to \(U_e\). Its temporal size at the earlier sides is at most
+\[
+ \exp((2+p+M)^C)\,2^{-(k'-k_e)}
+\]
+since each temporal coefficient has \(\alpha_1+\alpha_2\ge1\). The projected splitting is also a splitting into \(U_e\) at the earlier sides. By the uniqueness in Lemma~\ref{cert:compat}, its representative is exactly the one at the earlier record. This contradicts \eqref{cert:visible} when \(k_e\) and the gaps exceed a sufficiently large fixed power of \(2+p+M\), which also covers all minimum side thresholds.
+\end{proof}
+
+\phantomsection\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{LSS}
+\bibitem[AP]{AP} OpenAI, \emph{Quasipolynomial bounds for arithmetic progressions}, \href{https://github.com/openai/math/tree/main/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026}{preprint of 23 September 2026}.
+\end{thebibliography}
+\end{document}
+

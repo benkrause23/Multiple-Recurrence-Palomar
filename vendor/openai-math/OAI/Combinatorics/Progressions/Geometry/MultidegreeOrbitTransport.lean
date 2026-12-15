@@ -1,0 +1,33 @@
+-- Originally from github.com/openai/math (commit 0a7d702b), Apache License 2.0: see vendor/openai-math/LICENSE.
+-- Modified for the multiple-recurrence formalization (ported to Lean/Mathlib v4.35.0 and to the Lean module
+-- system); the changes are listed in vendor/openai-math/NOTICE.md.
+module
+
+public import OAI.Combinatorics.Progressions.Polynomial.WeightedPolynomialRestriction
+
+@[expose] public section
+
+namespace OAI
+
+section
+
+namespace Erdos3.MultidegreeLieFiltration
+
+variable {σ L : Type*} [Fintype σ] [LieRing L] [LieAlgebra ℚ L]
+  {s : ℕ} {bound : σ → ℕ} (F : MultidegreeLieFiltration σ L s bound)
+  {G : MultidegreeLieFiltration σ L s bound}
+
+noncomputable def orbitEquivOfEq (h : F = G) : F.PolynomialOrbit ≃* G.PolynomialOrbit := by
+  subst G
+  exact MulEquiv.refl _
+
+theorem orbitEquivOfEq_eval (h : F = G) (p : F.PolynomialOrbit) (x : σ → ℤ) :
+    G.polynomialOrbitEval x (F.orbitEquivOfEq h p) = F.polynomialOrbitEval x p := by
+  subst G
+  rfl
+
+end Erdos3.MultidegreeLieFiltration
+
+end
+
+end OAI

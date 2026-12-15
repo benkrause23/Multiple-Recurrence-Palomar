@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Multiple Recurrence and Almost Sure Convergence"
+  description: >-
+    We establish pointwise convergence of multiple ergodic averages in analogy with the norm convergence results of Host-Kra and Ziegler.
+  authors: ["Anastasios Fragkos"]
+  responsible_maintainers: ["Ben Krause"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["37A30", "42B25", "11B30"]
+
+sources:
+  - title: "Multiple Recurrence and Almost Sure Convergence"
+    authors: ["Ben Krause"]
+    type: "paper"
+    location: "sources/Multilinear_Jumps_Standalone.tex, Section 1, Theorem 1.1 (main)"
+    relationship: "formalizes"
+    note: "Research manuscript dated 13 December 2026. See sources/SHA256SUMS."
+  - title: "Two properties of polynomial nilsequences"
+    type: "paper"
+    location: "sources/Nilsequence_Properties.tex, Theorem B"
+    relationship: "background"
+    note: "Companion supplement dated 13 December 2026. Its separation property is used in the proof."
+  - title: "Quasipolynomial bounds for arithmetic progressions"
+    authors: ["OpenAI"]
+    type: "paper"
+    relationship: "background"
+    location: "Reference [AP] in the manuscript. See vendor/openai-math/NOTICE.md."
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions"
+    relationship: "adapts"
+    note: >-
+      OpenAI’s Lean formalization of Quasipolynomial bounds for arithmetic progressions
+      supplies the cyclic quantitative Gowers inverse theorem and its dependencies.
+      The project ports these modules to Lean 4.35.0 and adapts the positive shift basis
+      argument in MultipleRecurrence/Recovery/ExpansionMain.lean. See vendor/openai-math/NOTICE.md.
+
+acknowledgements: >-
+  The formalization was produced using Scott Armstrong’s LeanAutoformalizationSkills
+  (https://github.com/scottnarmstrong/LeanAutoformalizationSkills).
+  The unchanged module checker scripts/check_lean_modules.py is © 2026 Scott Armstrong
+  and licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  We thank the Mathlib contributors for the mathematical library used throughout the proof.
+
+status:
+  scope: >-
+    Complete. Challenge.lean states Theorem 1.1 in full (jump inequality, almost-everywhere
+    convergence, L² variation bound, and the positive-slope non-invertible case); Solution.lean
+    restates it word for word and proves it, with no sorry and only the axioms propext,
+    Classical.choice and Quot.sound. The proof includes the base case (d1), Propositions adj and
+    transfer, Lemmas twomarks, avoid and 4.1, and Property N4 of the companion supplement. The
+    cited results of [AP] (OpenAI, "Quasipolynomial bounds for arithmetic progressions") are
+    supplied by the Lean library (github.com/openai/math, Apache-2.0) vendored under
+    vendor/openai-math, ported to Lean/Mathlib v4.35.0 and the module system (vendor/openai-math/NOTICE.md).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MultilinearJumps.multilinear_jump_inequality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5 (claude-opus-5-5): orchestration, final statement"
+        - "Claude Sonnet 5.5 (claude-sonnet-5-5): three independent statement drafts and three independent audits"
+      framework: "Claude Code"
+      prompting_notes: >-
+        Three independent drafts of the statement were combined into one; three independent
+        audits (source fidelity, definition semantics, vacuity and review readiness) were then
+        run against the pinned source.
+  notes: >-
+    Anastasios Fragkos used Scott Armstrong’s LeanAutoformalizationSkills with Claude Code.
+    Claude Opus 5.5 coordinated the proof. Claude Sonnet 5.5 agents worked on
+    individual lemmas and reviewed the assembled proof against a dependency graph
+    of the manuscript, supplement and [AP]. Codex assisted with release packaging,
+    metadata and verification scripts. Edits to the original proof files are confined to comments. Codex added the root import and axiom audit modules.
+
+fidelity:
+  divergences: >-
+    (1) The probability space ranges over the types of one universe. (2) The constants C_{b,r}
+    are encoded as one function r ↦ C_{b,r} chosen together with C and c; this is equivalent to
+    choosing C_{b,r} after r. (3) One set of constants serves both the invertible case and the
+    positive-slope case; this is equivalent to separate constants (take the larger C and C_{b,r}
+    and the smaller c). (4) Sequences (z_N)_{N≥1} are functions on ℕ whose value at 0 is never
+    used. (5) For non-invertible T, T^s is the iterate T^[s], used only for s = b_i n ≥ 1.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Three independent Claude Sonnet 5.5 audits"
+    - "Repository author (statement approval, docs/RULINGS.md R1)"
+  notes: >-
+    On 2026-12-14 three independent agent audits of Challenge.lean against the pinned source, all
+    passed after minor documentation edits. (1) Source fidelity: every source premise and
+    conclusion matched binder by binder, with no excess hypotheses. (2) Definition semantics:
+    sanity facts proved in Lean, including agreement of integer powers and iterates for positive
+    slopes, the characterization of the event J_λ ≥ k, and measurability of the averages, of
+    the jump events and of y ↦ V^r. (3) Vacuity and review readiness: hypotheses satisfiable,
+    no trivializing choice of constants, definitions non-degenerate. The project records approval of the
+    statement on 2026-12-14 (docs/RULINGS.md, ruling R1); it is frozen in
+    docs/frozen-manifest.json.
+
+alignment:
+  namespace: "MultilinearJumps"
+  statements:
+    - source: "Theorem 1.1 (label main)"
+      lean: "MultilinearJumps.multilinear_jump_inequality"
+      module: "Solution"
+      status: "proved"
+      note: "All four parts of Theorem 1.1 in one declaration, with shared constants; proved in Solution.lean."
