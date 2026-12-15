@@ -5,7 +5,7 @@ project:
   name: "Multiple Recurrence and Almost Sure Convergence"
   description: >-
     We establish pointwise convergence of multiple ergodic averages in analogy with the norm convergence results of Host-Kra and Ziegler.
-  authors: ["Anastasios Fragkos"]
+  authors: ["Anastasios Fragkos", "Ben Krause"]
   responsible_maintainers: ["Ben Krause"]
   license: "Apache-2.0"
 
