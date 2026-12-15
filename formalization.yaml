@@ -41,7 +41,7 @@ related_formalizations:
       argument in MultipleRecurrence/Recovery/ExpansionMain.lean. See vendor/openai-math/NOTICE.md.
 
 acknowledgements: >-
-  The formalization was produced using Scott Armstrong’s LeanAutoformalizationSkills
+  Anastasios Fragkos produced the Lean formalization using Scott Armstrong’s LeanAutoformalizationSkills
   (https://github.com/scottnarmstrong/LeanAutoformalizationSkills).
   The unchanged module checker scripts/check_lean_modules.py is © 2026 Scott Armstrong
   and licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

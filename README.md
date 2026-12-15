@@ -5,7 +5,7 @@
 A Lean 4 + Mathlib formalization of Theorem 1.1 in Ben Krause’s
 [*Multiple Recurrence and Almost Sure Convergence*](sources/Multilinear_Jumps_Standalone.pdf).
 
-**Formalization** · Anastasios Fragkos<br>
+**Manuscript author** · Ben Krause<br>
 **Responsible maintainer** · Ben Krause
 
 ## Theorem 1.1
