@@ -13,7 +13,7 @@
         "approval_version": "1"
       },
       "source": {
-        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "revision": "sha256:b1f0334c2961e721957a3abfacf27dac6d8a53aebbc222fc3d5fc209c40b70c4",
         "range": "sources/Multilinear_Jumps_Standalone.tex:80-83"
       },
       "contract": {
@@ -43,7 +43,7 @@
         "approval_version": "1"
       },
       "source": {
-        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "revision": "sha256:b1f0334c2961e721957a3abfacf27dac6d8a53aebbc222fc3d5fc209c40b70c4",
         "range": "sources/Multilinear_Jumps_Standalone.tex:80-83,105"
       },
       "contract": {
@@ -73,7 +73,7 @@
         "approval_version": "1"
       },
       "source": {
-        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "revision": "sha256:b1f0334c2961e721957a3abfacf27dac6d8a53aebbc222fc3d5fc209c40b70c4",
         "range": "sources/Multilinear_Jumps_Standalone.tex:84-89"
       },
       "contract": {
@@ -103,7 +103,7 @@
         "approval_version": "1"
       },
       "source": {
-        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "revision": "sha256:b1f0334c2961e721957a3abfacf27dac6d8a53aebbc222fc3d5fc209c40b70c4",
         "range": "sources/Multilinear_Jumps_Standalone.tex:89-95"
       },
       "contract": {
@@ -133,7 +133,7 @@
         "approval_version": "1"
       },
       "source": {
-        "revision": "sha256:040617cdbeb2815f94ebf6f81f96148399b33316d1d067e30e514470333e4c1a",
+        "revision": "sha256:b1f0334c2961e721957a3abfacf27dac6d8a53aebbc222fc3d5fc209c40b70c4",
         "range": "sources/Multilinear_Jumps_Standalone.tex:80-106"
       },
       "contract": {
