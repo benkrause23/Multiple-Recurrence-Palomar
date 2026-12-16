@@ -4,7 +4,15 @@ version: "v0.4"
 project:
   name: "Multiple Recurrence and Almost Sure Convergence"
   description: >-
-    We establish pointwise convergence of multiple ergodic averages in analogy with the norm convergence results of Host-Kra and Ziegler.
+    We formalize Theorem 1.1 of Ben Krause’s Multiple Recurrence and Almost Sure Convergence.
+    For multiple ergodic averages Z with m ≥ 2 measurable functions bounded in modulus by one
+    and distinct nonzero integer slopes b, we prove the following bound on the probability of
+    at least k jumps of size greater than λ. For 0 < λ ≤ 2 and integers k ≥ 1,
+    μ{y : J_λ(Z(y)) ≥ k} ≤ C/(λ k^c).
+    The constants C and 0 < c ≤ 1 depend only on b. The averages converge almost everywhere,
+    and the L²(μ) norm of their r-variation is at most C_{b,r} for every r > 2/c.
+    These results hold for invertible measure-preserving transformations of probability spaces.
+    When all slopes are positive, invertibility is unnecessary.
   authors: ["Anastasios Fragkos", "Ben Krause"]
   responsible_maintainers: ["Ben Krause"]
   license: "Apache-2.0"
@@ -78,6 +86,20 @@ automation:
         Three independent drafts of the statement were combined into one; three independent
         audits (source fidelity, definition semantics, vacuity and review readiness) were then
         run against the pinned source.
+    - method: "agent"
+      framework: "Claude Code"
+      models: ["Claude Opus 5.5", "Claude Sonnet 5.5"]
+      prompting_notes: >-
+        Lean proof development and review. Opus coordinated the proof. Sonnet agents
+        worked on individual lemmas and reviewed the assembled proof against the
+        dependency graph of the manuscript, its supplement and [AP].
+    - method: "agent"
+      framework: "OpenAI Codex"
+      prompting_notes: >-
+        Codex assisted with release packaging, metadata and verification scripts.
+        It added the root import and axiom audit modules, edited comments in the
+        original proof files and added the Bourgain citation to the manuscript
+        at Ben Krause’s request.
   notes: >-
     Anastasios Fragkos used Scott Armstrong’s LeanAutoformalizationSkills with Claude Code.
     Claude Opus 5.5 coordinated the proof. Claude Sonnet 5.5 agents worked on
