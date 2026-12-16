@@ -97,11 +97,28 @@ checks, local Comparator instructions and verification status.
 - [Palomar metadata](formalization.yaml) and [Comparator configuration](comparator.json)
 - [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
 
+## How the manuscript and formalization were produced
+
+**Manuscript byline** · Ben Krause
+
+**Mathematical development and writing.** Over several months, Ben Krause developed
+notes on how to distinguish averages from singular series, which spectral information
+to use, and how to limit the argument to tools that apply in the full generality of
+the theorem. ChatGPT 6.3 worked out the full proof from these principles and wrote
+the manuscript.
+
+**Lean formalization.** Anastasios Fragkos ran the formalization using Claude Code.
+Krause’s contribution to the formalization was limited to discussion. Claude Opus 5.5
+coordinated the proof, and Claude Sonnet 5.5 agents drafted statements, developed
+individual lemmas and audited the formalization. Codex assisted with release preparation,
+metadata and verification scripts. The [Palomar metadata](formalization.yaml) records
+the methods used at each stage.
+
 ## Related formalizations and acknowledgements
 
-Anastasios Fragkos produced this formalization using Scott Armstrong’s
-[LeanAutoformalizationSkills](https://github.com/scottnarmstrong/LeanAutoformalizationSkills).
-The [Palomar metadata](formalization.yaml) describes the AI-assisted proof and review process.
+Anastasios Fragkos used Scott Armstrong’s
+[LeanAutoformalizationSkills](https://github.com/scottnarmstrong/LeanAutoformalizationSkills)
+to produce the formalization.
 
 - **OpenAI.** The proof builds on the [Lean formalization of *Quasipolynomial bounds for arithmetic progressions*](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions).
   We ported the cyclic quantitative Gowers inverse theorem and its dependencies to Lean 4.35.0.
